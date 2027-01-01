@@ -30,6 +30,7 @@ addEventListener("hashchange", show); show();
 ::::: col
 
 :::: {.box .registers}
+
 ## [Registres]{.ca}[Registros]{.es}[Registers]{.en}
 
 | ISA | ABI | [Propòsit]{.ca}[Propósito]{.es}[Purpose]{.en} | *Saver* |
@@ -47,30 +48,34 @@ addEventListener("hashchange", show); show();
 | `x18`–`x27` | `s2`–`s11` | [Segurs]{.ca}[Seguros]{.es}[Saved]{.en} | Callee |
 | `x28`–`x31` | `t3`–`t6` | [Temporals]{.ca}[Temporales]{.es}[Temporaries]{.en} | Caller |
 
-[**Callee** segur: la subrutina l'ha de preservar. **Caller** temporal: una crida el pot modificar.]{.ca}[**Callee** seguro: la subrutina lo preserva. **Caller** temporal: una llamada puede modificarlo.]{.es}[**Callee** saved: the subroutine must preserve it. **Caller** temporary: a call may modify it.]{.en}
+- [**Registre "segur"** o **"preservat"** (*callee-saver*): la subrutina l'ha de preservar]{.ca}[**Registro "seguro"** o **"preservado"** (*callee-saver*): la subrutina lo debe preservar]{.es}[**"Saved"** or **"preserved" register** (*callee-saver*): the subroutine must preserve it]{.en}
+- [**Registre "temporal"** (*caller-saver*): la subrutina pot modificar-lo]{.ca}[**Registro "temporal"** (*caller-saver*): la subrutina puede modificarlo]{.es}[**"Temporary" register** (*caller-saver*): the subroutine may modify it]{.en}
 ::::
 
 :::: {.box .notation}
+
 ## [Notació]{.ca}[Notación]{.es}[Notation]{.en}
 
 | [Símbol]{.ca}[Símbolo]{.es}[Symbol]{.en} | [Significat]{.ca}[Significado]{.es}[Meaning]{.en} |
 |:---|:------|
-| M~w~[a], M~h~[a], M~b~[a] | [Paraula, mitja paraula, byte a l'adreça a]{.ca}[Palabra, media palabra, byte en la dirección a]{.es}[Word, halfword, byte at address a]{.en} |
+| M~w~[a], M~h~[a], M~b~[a] | [Paraula (*word*), mitja paraula (*half*), byte a l'adreça a]{.ca}[Palabra (*word*), media palabra (*half*), byte en la dirección a]{.es}[Word, half, byte at address a]{.en} |
 | SignExt(), ZeroExt() | [Extensió de signe, extensió amb zeros]{.ca}[Extensión de signo, extensión con ceros]{.es}[Sign extension, zero extension]{.en} |
 | (ℤ), (ℕ) | [Operands enters (amb signe), naturals]{.ca}[Operandos enteros (con signo), naturales]{.es}[Integer (signed), natural (unsigned) operands]{.en} |
-| <<, >>, >>> | [Desplaçament esquerra, dreta lògic, dreta aritmètic]{.ca}[Desplazamiento a la izquierda, derecha lógico, derecha aritmético]{.es}[Shift left, right logical, right arithmetic]{.en} |
-| ∧, ∨, ⊕, [x]{.bar} | [*and*, *or*, *xor*, *not* bit a bit]{.ca .es}[Bitwise *and*, *or*, *xor*, *not*]{.en} |
+| <<; >>, >>> | [Desplaçament a l'esquerra; dreta lògic, dreta aritmètic]{.ca}[Desplazamiento a la izquierda; derecha lógico, derecha aritmético]{.es}[Shift left; right logical, right arithmetic]{.en} |
+| ∧, ∨, ⊕, [x]{.bar} | [Operació bit a bit: *and*, *or*, *xor*, *not*]{.ca}[Operación bit a bit: *and*, *or*, *xor*, *not*]{.es}[Bitwise *and*, *or*, *xor*, *not*]{.en} |
 | c ? a : b | [Si c és cert, a; altrament, b]{.ca}[Si c es cierto, a; si no, b]{.es}[If c is true, a; otherwise, b]{.en} |
-| \@label | [Adreça de l'etiqueta]{.ca}[Dirección de la etiqueta]{.es}[Address of the label]{.en} |
+| \@label | [Adreça de l'etiqueta (*label*)]{.ca}[Dirección de la etiqueta (*label*)]{.es}[Address of the label]{.en} |
 | hi~20~(), lo~12~() | [20 bits superiors, 12 bits inferiors d'un valor de 32 bits]{.ca}[20 bits superiores, 12 bits inferiores de un valor de 32 bits]{.es}[Upper 20 bits, lower 12 bits of a 32-bit value]{.en} |
-| `imm12`, `offset` | [12 bits amb signe: −2048 a 2047]{.ca}[12 bits con signo: −2048 a 2047]{.es}[12 bits, signed: −2048 to 2047]{.en} |
-| `shamt` | [Nombre de bits a desplaçar: 0 a 31]{.ca}[Número de bits a desplazar: 0 a 31]{.es}[Number of bits to shift: 0 to 31]{.en} |
+| `imm12`, `imm20` | [Immediats: 12 bits amb signe (−2048 a 2047), 20 bits superiors]{.ca}[Inmediatos: 12 bits con signo (−2048 a 2047), 20 bits superiores]{.es}[Immediates: signed 12 bits (−2048 to 2047), upper 20 bits]{.en} |
+| `offset`, `offset13`, `offset21` | [*Offsets* en bytes amb signe: 12 bits (des de `rs1`), 13 i 21 bits (de PC a `label`)]{.ca}[*Offsets* en bytes con signo: 12 bits (desde `rs1`), 13 y 21 bits (de PC a `label`)]{.es}[Signed byte offsets: 12 bits (from `rs1`), 13 and 21 bits (from PC to `label`)]{.en} |
+| `shamt` | [Nombre de bits a desplaçar (*shift amount*): 0 a 31]{.ca}[Número de bits a desplazar (*shift amount*): 0 a 31]{.es}[Number of bits to shift (shift amount): 0 to 31]{.en} |
 ::::
 
 :::::
 ::::: col
 
 :::: {.box .base .ops}
+
 ## [Instruccions RV32I]{.ca}[Instrucciones RV32I]{.es}[RV32I instructions]{.en}
 
 ### [Aritmètica]{.ca}[Aritmética]{.es}[Arithmetic]{.en}
@@ -80,7 +85,7 @@ addEventListener("hashchange", show); show();
 | `add   rd, rs1, rs2`   | rd ← rs1 + rs2            | *add*                  | R     |
 | `addi  rd, rs1, imm12` | rd ← rs1 + SignExt(imm12) | *add immediate*        | I     |
 | `sub   rd, rs1, rs2`   | rd ← rs1 − rs2            | *subtract*             | R     |
-| `lui   rd, imm20`      | rd ← imm20 << 12          | *load upper immediate* | U     |
+| `lui   rd, imm20`      | rd ← imm20 << 12          | *load upper imm.*      | U     |
 | `auipc rd, imm20`      | rd ← PC + (imm20 << 12)   | *add upper imm. to PC* | U     |
 
 ### [Lògica bit a bit]{.ca}[Lógica bit a bit]{.es}[Bitwise logic]{.en}
@@ -91,8 +96,8 @@ addEventListener("hashchange", show); show();
 | `andi  rd, rs1, imm12` | rd ← rs1 ∧ SignExt(imm12) | *and immediate*          | I     |
 | `or    rd, rs1, rs2`   | rd ← rs1 ∨ rs2            | *or*                     | R     |
 | `ori   rd, rs1, imm12` | rd ← rs1 ∨ SignExt(imm12) | *or immediate*           | I     |
-| `xor   rd, rs1, rs2`   | rd ← rs1 ⊕ rs2            | *exclusive or*           | R     |
-| `xori  rd, rs1, imm12` | rd ← rs1 ⊕ SignExt(imm12) | *exclusive or immediate* | I     |
+| `xor   rd, rs1, rs2`   | rd ← rs1 ⊕ rs2             | *exclusive or*           | R     |
+| `xori  rd, rs1, imm12` | rd ← rs1 ⊕ SignExt(imm12)  | *exclusive or imm.*      | I     |
 
 ### [Desplaçament de bits]{.ca}[Desplazamiento de bits]{.es}[Bit shifts]{.en}
 
@@ -101,7 +106,7 @@ addEventListener("hashchange", show); show();
 | `sll   rd, rs1, rs2`   | rd ← rs1 << rs2[4:0]  | *shift left logical*       | R     |
 | `slli  rd, rs1, shamt` | rd ← rs1 << shamt     | *shift left logical imm.*  | I     |
 | `srl   rd, rs1, rs2`   | rd ← rs1 >> rs2[4:0]  | *shift right logical*      | R     |
-| `srli  rd, rs1, shamt` | rd ← rs1 >> shamt     | *shift right logical imm.* | I     |
+| `srli  rd, rs1, shamt` | rd ← rs1 >> shamt     | *shift right log. imm.*    | I     |
 | `sra   rd, rs1, rs2`   | rd ← rs1 >>> rs2[4:0] | *shift right arithmetic*   | R     |
 | `srai  rd, rs1, shamt` | rd ← rs1 >>> shamt    | *shift right arith. imm.*  | I     |
 
@@ -110,9 +115,9 @@ addEventListener("hashchange", show); show();
 |                        |                                         |                               |       |
 |:---|:-----|:---|:-:|
 | `slt   rd, rs1, rs2`   | rd ← (rs1 < rs2) ? 1 : 0 (ℤ)            | *set less than*               | R     |
-| `sltu  rd, rs1, rs2`   | rd ← (rs1 < rs2) ? 1 : 0 (ℕ)            | *set less than unsigned*      | R     |
+| `sltu  rd, rs1, rs2`   | rd ← (rs1 < rs2) ? 1 : 0 (ℕ)            | *set less than unsig.*        | R     |
 | `slti  rd, rs1, imm12` | rd ← (rs1 < SignExt(imm12)) ? 1 : 0 (ℤ) | *set less than imm.*          | I     |
-| `sltiu rd, rs1, imm12` | rd ← (rs1 < SignExt(imm12)) ? 1 : 0 (ℕ) | *set less than imm. unsigned* | I     |
+| `sltiu rd, rs1, imm12` | rd ← (rs1 < SignExt(imm12)) ? 1 : 0 (ℕ) | *set less than imm. unsig.*   | I     |
 
 ### [Lectura i escriptura]{.ca}[Lectura y escritura]{.es}[Load and store]{.en}
 
@@ -131,7 +136,44 @@ addEventListener("hashchange", show); show();
 :::::
 ::::: col
 
+:::: {.box .formats}
+
+## [Formats d'instrucció]{.ca}[Formatos de instrucción]{.es}[Instruction formats]{.en}
+
+```{=html}
+<table class="bits">
+<tr><th></th><td>31–25</td><td>24–20</td><td>19–15</td><td>14–12</td><td>11–7</td><td>6–0</td></tr>
+<tr><th>R</th><td class="a">funct7</td><td class="b">rs2</td><td class="b">rs1</td><td class="a">funct3</td><td class="b">rd</td><td class="g">opcode</td></tr>
+<tr><th>I</th><td colspan="2" class="a">imm[11:0]</td><td class="b">rs1</td><td class="a">funct3</td><td class="b">rd</td><td class="g">opcode</td></tr>
+<tr><th>S</th><td class="a">imm[11:5]</td><td class="b">rs2</td><td class="b">rs1</td><td class="a">funct3</td><td class="a">imm[4:0]</td><td class="g">opcode</td></tr>
+<tr><th>B</th><td class="a">imm[12|10:5]</td><td class="b">rs2</td><td class="b">rs1</td><td class="a">funct3</td><td class="a">imm[4:1|11]</td><td class="g">opcode</td></tr>
+<tr><th>U</th><td colspan="4" class="a">imm[31:12]</td><td class="b">rd</td><td class="g">opcode</td></tr>
+<tr><th>J</th><td colspan="4" class="a">imm[20|10:1|11|19:12]</td><td class="b">rd</td><td class="g">opcode</td></tr>
+</table>
+```
+
+- [**opcode**: codi d'operació; **imm**: immediat]{.ca}[**opcode**: código de operación; **imm**: inmediato]{.es}[**opcode**: operation code; **imm**: immediate]{.en}
+- [**rs1, rs2**: registres font; **rd**: registre destinació]{.ca}[**rs1, rs2**: registros fuente; **rd**: registro destino]{.es}[**rs1, rs2**: source registers; **rd**: destination register]{.en}
+- [**funct3, funct7**: camps de funció (extensions de l'opcode)]{.ca}[**funct3, funct7**: campos de función (extensiones del opcode)]{.es}[**funct3, funct7**: function fields (extensions of the opcode)]{.en}
+::::
+
+:::: {.box .encoding}
+
+## [Codificació]{.ca}[Codificación]{.es}[Encoding]{.en}
+
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Format]{.ca}[Formato]{.es}[Format]{.en} | opcode | funct3 | funct7 |
+|:------|:-:|:-:|:-:|:-:|
+| `add  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x00` |
+| `sub  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x20` |
+| `slt  rd, rs1, rs2`     | R      | `0x33` | `0x2`  | `0x00` |
+| `addi rd, rs1, imm12`   | I      | `0x13` | `0x0`  | —      |
+| `lw   rd, offset(rs1)`  | I      | `0x03` | `0x2`  | —      |
+| `sw   rs2, offset(rs1)` | S      | `0x23` | `0x2`  | —      |
+| `lui  rd, imm20`        | U      | `0x37` | —      | —      |
+::::
+
 :::: {.box .jumps .ops}
+
 ## [Salts RV32I]{.ca}[Saltos RV32I]{.es}[RV32I branches and jumps]{.en}
 
 ### [Salt condicional]{.ca}[Salto condicional]{.es}[Conditional branch]{.en}
@@ -142,8 +184,8 @@ addEventListener("hashchange", show); show();
 | `bne  rs1, rs2, label` | rs1 != rs2 ? PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
 | `blt  rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
 | `bge  rs1, rs2, label` | rs1 >= rs2 ? PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
-| `bltu rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsigned*        | B     |
-| `bgeu rs1, rs2, label` | rs1 >= rs2 ? PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsigned* | B     |
+| `bltu rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
+| `bgeu rs1, rs2, label` | rs1 >= rs2 ? PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
 
 ### [Salt incondicional]{.ca}[Salto incondicional]{.es}[Unconditional jump]{.en}
 
@@ -153,7 +195,28 @@ addEventListener("hashchange", show); show();
 | `jalr rd, offset(rs1)` | PC ← (rs1 + SignExt(offset)) ∧ [1]{.bar};<br>rd ← PC[~ant~]{.ca .es}[~old~]{.en} + 4 | *jump and link register* | I     |
 ::::
 
+:::: {.box .mul .ops}
+
+## [RV32M: multiplicació i divisió]{.ca}[RV32M: multiplicación y división]{.es}[RV32M: multiplication and division]{.en}
+
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
+|:---|:-----|:---|:-:|
+| `mul    rd, rs1, rs2` | rd ← (rs1 × rs2)\[31:0]                 | *multiply*                      | R     |
+| `mulh   rd, rs1, rs2` | rd ← (rs1 × rs2)\[63:32] (ℤ)            | *multiply high*                 | R     |
+| `mulhu  rd, rs1, rs2` | rd ← (rs1 × rs2)\[63:32] (ℕ)            | *multiply high unsig.*          | R     |
+| `mulhsu rd, rs1, rs2` | rd ← (rs1 × rs2)\[63:32] (rs1 ℤ, rs2 ℕ) | *mult. high sig.-unsig.*        | R     |
+| `div    rd, rs1, rs2` | rd ← rs1 ÷ rs2 (ℤ)                     | *divide*                        | R     |
+| `rem    rd, rs1, rs2` | rd ← rs1 mod rs2 (ℤ)                   | *remainder*                     | R     |
+::::
+
+:::::
+::::::
+
+:::::: side
+::::: col
+
 :::: {.box .pseudo}
+
 ## [Pseudoinstruccions]{.ca}[Pseudoinstrucciones]{.es}[Pseudoinstructions]{.en}
 
 ### [Càrrega, còpia i aritmètica]{.ca}[Carga, copia y aritmética]{.es}[Load, copy and arithmetic]{.en}
@@ -168,7 +231,8 @@ addEventListener("hashchange", show); show();
 | `neg  rd, rs`    | rd ← −rs               | `sub   rd, zero, rs`                                                 |
 | `seqz rd, rs`    | rd ← (rs == 0) ? 1 : 0 | `sltiu rd, rs, 1`                                                    |
 
-[`li`: si lo~12~ = 0, només cal `lui`. `li`, `la` i `call`: si lo~12~[11] = 1, hi~20~ s'incrementa en 1.]{.ca}[`li`: si lo~12~ = 0, basta con `lui`. `li`, `la` y `call`: si lo~12~[11] = 1, hi~20~ se incrementa en 1.]{.es}[`li`: if lo~12~ = 0, `lui` is enough. `li`, `la` and `call`: if lo~12~[11] = 1, hi~20~ is incremented by 1.]{.en}
+- [`li`: si lo~12~ = 0, només cal `lui`]{.ca}[`li`: si lo~12~ = 0, basta con `lui`]{.es}[`li`: if lo~12~ = 0, `lui` is enough]{.en}
+- [`li`, `la` i `call`: si lo~12~[11] = 1, hi~20~ s'incrementa en 1]{.ca}[`li`, `la` y `call`: si lo~12~[11] = 1, hi~20~ se incrementa en 1]{.es}[`li`, `la` and `call`: if lo~12~[11] = 1, hi~20~ is incremented by 1]{.en}
 
 ### [Salts]{.ca}[Saltos]{.es}[Branches and jumps]{.en}
 
@@ -184,26 +248,46 @@ addEventListener("hashchange", show); show();
 | `ret`                  | PC ← ra                                      | `jalr  zero, 0(ra)`                                                  |
 ::::
 
-:::::
-::::::
+:::: {.box .ieee}
 
-:::::: side
-::::: col
+## [IEEE 754, precisió simple i doble]{.ca}[IEEE 754, precisión simple y doble]{.es}[IEEE 754, single and double precision]{.en}
 
-:::: {.box .mul .ops}
-## [RV32M: multiplicació i divisió]{.ca}[RV32M: multiplicación y división]{.es}[RV32M: multiplication and division]{.en}
+### [Precisió simple (32 bits)]{.ca}[Precisión simple (32 bits)]{.es}[Single precision (32 bits)]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
-|:---|:-----|:---|:-:|
-| `mul    rd, rs1, rs2` | rd ← (rs1 × rs2)[31:0]                 | *multiply*                      | R     |
-| `mulh   rd, rs1, rs2` | rd ← (rs1 × rs2)[63:32] (ℤ)            | *multiply high*                 | R     |
-| `mulhu  rd, rs1, rs2` | rd ← (rs1 × rs2)[63:32] (ℕ)            | *multiply high unsigned*        | R     |
-| `mulhsu rd, rs1, rs2` | rd ← (rs1 × rs2)[63:32] (rs1 ℤ, rs2 ℕ) | *multiply high signed-unsigned* | R     |
-| `div    rd, rs1, rs2` | rd ← rs1 ÷ rs2 (ℤ)                     | *divide*                        | R     |
-| `rem    rd, rs1, rs2` | rd ← rs1 mod rs2 (ℤ)                   | *remainder*                     | R     |
+```{=html}
+<table class="bits">
+<tr><th></th><td colspan="32"></td><td colspan="2">31</td><td colspan="8">30–23</td><td colspan="23">22–0</td></tr>
+<tr><th></th><td colspan="32"></td><td colspan="2" class="r">S</td><td colspan="8" class="a">E (8 bits)</td><td colspan="23" class="b">F (23 bits)</td></tr>
+</table>
+```
+
+### [Precisió doble (64 bits)]{.ca}[Precisión doble (64 bits)]{.es}[Double precision (64 bits)]{.en}
+
+```{=html}
+<table class="bits">
+<tr><th></th><td colspan="2">63</td><td colspan="11">62–52</td><td colspan="52">51–0</td></tr>
+<tr><th></th><td colspan="2" class="r">S</td><td colspan="11" class="a">E (11 bits)</td><td colspan="52" class="b">F (52 bits)</td></tr>
+</table>
+```
+
+### [Valors]{.ca}[Valores]{.es}[Values]{.en}
+
+| [E simple]{.ca .es}[Single E]{.en} | [E doble]{.ca .es}[Double E]{.en} | F | [Valor]{.ca .es}[Value]{.en} |
+|:---|:---|:---|:------|
+| 0 | 0 | 0 | [Zero: ±0]{.ca}[Cero: ±0]{.es}[Zero: ±0]{.en} |
+| 0 | 0 | ≠ 0 | [Subnormal: (−1)^S^ × 0,F × 2^1−bias^]{.ca .es}[Subnormal: (−1)^S^ × 0.F × 2^1−bias^]{.en} |
+| [1 a 254]{.ca .es}[1 to 254]{.en} | [1 a 2046]{.ca .es}[1 to 2046]{.en} | [qualsevol]{.ca}[cualquiera]{.es}[any]{.en} | [Normalitzat: (−1)^S^ × 1,F × 2^E−bias^]{.ca}[Normalizado: (−1)^S^ × 1,F × 2^E−bias^]{.es}[Normalized: (−1)^S^ × 1.F × 2^E−bias^]{.en} |
+| 255 | 2047 | 0 | [Infinit: ±∞]{.ca}[Infinito: ±∞]{.es}[Infinity: ±∞]{.en} |
+| 255 | 2047 | ≠ 0 | NaN |
+
+- [Biaix (*bias*): 127 en precisió simple, 1023 en precisió doble]{.ca}[Sesgo (*bias*): 127 en precisión simple, 1023 en precisión doble]{.es}[Bias: 127 in single precision, 1023 in double precision]{.en}
 ::::
 
+:::::
+::::: col
+
 :::: {.box .fregs}
+
 ## [Registres de coma flotant]{.ca}[Registros de coma flotante]{.es}[Floating-point registers]{.en}
 
 | ISA | ABI | [Propòsit]{.ca}[Propósito]{.es}[Purpose]{.en} | *Saver* |
@@ -215,10 +299,12 @@ addEventListener("hashchange", show); show();
 | `f18`–`f27` | `fs2`–`fs11` | [Segurs]{.ca}[Seguros]{.es}[Saved]{.en} | Callee |
 | `f28`–`f31` | `ft8`–`ft11` | [Temporals]{.ca}[Temporales]{.es}[Temporaries]{.en} | Caller |
 
-[**Callee** segur: la subrutina l'ha de preservar. **Caller** temporal: una crida el pot modificar.]{.ca}[**Callee** seguro: la subrutina lo preserva. **Caller** temporal: una llamada puede modificarlo.]{.es}[**Callee** saved: the subroutine must preserve it. **Caller** temporary: a call may modify it.]{.en}
+- [**Registre "segur"** o **"preservat"** (*callee-saver*): la subrutina l'ha de preservar]{.ca}[**Registro "seguro"** o **"preservado"** (*callee-saver*): la subrutina lo debe preservar]{.es}[**"Saved"** or **"preserved" register** (*callee-saver*): the subroutine must preserve it]{.en}
+- [**Registre "temporal"** (*caller-saver*): la subrutina pot modificar-lo]{.ca}[**Registro "temporal"** (*caller-saver*): la subrutina puede modificarlo]{.es}[**"Temporary" register** (*caller-saver*): the subroutine may modify it]{.en}
 ::::
 
 :::: {.box .float .ops}
+
 ## [RV32F: coma flotant]{.ca}[RV32F: coma flotante]{.es}[RV32F: floating point]{.en}
 
 | [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
@@ -235,64 +321,12 @@ addEventListener("hashchange", show); show();
 | `fcvt.wu.s rd, rs1, rtz` | rd ← (unsigned) rs1 | [*flotant → natural*]{.ca}[*flotante → natural*]{.es}[*float → natural*]{.en} | R |
 | `fmv.s     rd, rs` | rd ← rs | pseudo: `fsgnj.s rd, rs, rs` | |
 
-[Són registres enters: rs1 a `flw`, `fsw` i `fcvt.s.*`; rd a `flt.s` i `fcvt.w*.s`. `rtz` trunca cap a zero, com la conversió de C; sense `rtz`, s'arrodoneix segons `frm` (per defecte, al més pròxim; empat, al parell).]{.ca}[Son registros enteros: rs1 en `flw`, `fsw` y `fcvt.s.*`; rd en `flt.s` y `fcvt.w*.s`. `rtz` trunca hacia cero, como la conversión de C; sin `rtz`, se redondea según `frm` (por defecto, al más próximo; empate, al par).]{.es}[Integer registers: rs1 in `flw`, `fsw` and `fcvt.s.*`; rd in `flt.s` and `fcvt.w*.s`. `rtz` truncates towards zero, like the C conversion; without `rtz`, rounding follows `frm` (by default, to nearest; ties to even).]{.en}
-::::
-
-:::: {.box .ieee}
-## [IEEE 754, precisió simple]{.ca}[IEEE 754, precisión simple]{.es}[IEEE 754, single precision]{.en}
-
-```{=html}
-<table class="bits">
-<tr><th></th><td>31</td><td colspan="8">30–23</td><td colspan="23">22–0</td></tr>
-<tr><th></th><td class="r">S</td><td colspan="8" class="a">E</td><td colspan="23" class="b">F</td></tr>
-</table>
-```
-
-| E | F | [Valor]{.ca .es}[Value]{.en} |
-|:---|:---|:------|
-| 0 | 0 | [Zero: ±0]{.ca}[Cero: ±0]{.es}[Zero: ±0]{.en} |
-| 0 | ≠ 0 | [Subnormal: (−1)^S^ × 0,F × 2^−126^]{.ca .es}[Subnormal: (−1)^S^ × 0.F × 2^−126^]{.en} |
-| [1 a 254]{.ca .es}[1 to 254]{.en} | [qualsevol]{.ca}[cualquiera]{.es}[any]{.en} | [Normalitzat: (−1)^S^ × 1,F × 2^E−127^]{.ca}[Normalizado: (−1)^S^ × 1,F × 2^E−127^]{.es}[Normalized: (−1)^S^ × 1.F × 2^E−127^]{.en} |
-| 255 | 0 | [Infinit: ±∞]{.ca}[Infinito: ±∞]{.es}[Infinity: ±∞]{.en} |
-| 255     | ≠ 0       | NaN                                   |
-::::
-
-:::::
-::::: col
-
-:::: {.box .formats}
-## [Formats d'instrucció]{.ca}[Formatos de instrucción]{.es}[Instruction formats]{.en}
-
-```{=html}
-<table class="bits">
-<tr><th></th><td colspan="7">31–25</td><td colspan="5">24–20</td><td colspan="5">19–15</td><td colspan="3">14–12</td><td colspan="5">11–7</td><td colspan="7">6–0</td></tr>
-<tr><th>R</th><td colspan="7" class="a">funct7</td><td colspan="5" class="b">rs2</td><td colspan="5" class="b">rs1</td><td colspan="3" class="a">funct3</td><td colspan="5" class="b">rd</td><td colspan="7" class="g">opcode</td></tr>
-<tr><th>I</th><td colspan="12" class="a">imm[11:0]</td><td colspan="5" class="b">rs1</td><td colspan="3" class="a">funct3</td><td colspan="5" class="b">rd</td><td colspan="7" class="g">opcode</td></tr>
-<tr><th>S</th><td colspan="7" class="a">imm[11:5]</td><td colspan="5" class="b">rs2</td><td colspan="5" class="b">rs1</td><td colspan="3" class="a">funct3</td><td colspan="5" class="a">imm[4:0]</td><td colspan="7" class="g">opcode</td></tr>
-<tr><th>B</th><td colspan="7" class="a">imm[12|10:5]</td><td colspan="5" class="b">rs2</td><td colspan="5" class="b">rs1</td><td colspan="3" class="a">funct3</td><td colspan="5" class="a">imm[4:1|11]</td><td colspan="7" class="g">opcode</td></tr>
-<tr><th>U</th><td colspan="20" class="a">imm[31:12]</td><td colspan="5" class="b">rd</td><td colspan="7" class="g">opcode</td></tr>
-<tr><th>J</th><td colspan="20" class="a">imm[20|10:1|11|19:12]</td><td colspan="5" class="b">rd</td><td colspan="7" class="g">opcode</td></tr>
-</table>
-```
-
-[**opcode** operació. **rd, rs1, rs2** registres. **imm, funct** immediat i extensió de l'opcode.]{.ca}[**opcode** operación. **rd, rs1, rs2** registros. **imm, funct** inmediato y extensión del opcode.]{.es}[**opcode** operation. **rd, rs1, rs2** registers. **imm, funct** immediate and opcode extension.]{.en}
-::::
-
-:::: {.box .encoding}
-## [Codificació]{.ca}[Codificación]{.es}[Encoding]{.en}
-
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Format]{.ca}[Formato]{.es}[Format]{.en} | opcode | funct3 | funct7 |
-|:------|:-:|:-:|:-:|:-:|
-| `add  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x00` |
-| `sub  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x20` |
-| `slt  rd, rs1, rs2`     | R      | `0x33` | `0x2`  | `0x00` |
-| `addi rd, rs1, imm12`   | I      | `0x13` | `0x0`  | —      |
-| `lw   rd, offset(rs1)`  | I      | `0x03` | `0x2`  | —      |
-| `sw   rs2, offset(rs1)` | S      | `0x23` | `0x2`  | —      |
-| `lui  rd, imm20`        | U      | `0x37` | —      | —      |
+- [Són registres enters: rs1 a `flw`, `fsw` i `fcvt.s.*`; rd a `flt.s` i `fcvt.w*.s`]{.ca}[Son registros enteros: rs1 en `flw`, `fsw` y `fcvt.s.*`; rd en `flt.s` y `fcvt.w*.s`]{.es}[Integer registers: rs1 in `flw`, `fsw` and `fcvt.s.*`; rd in `flt.s` and `fcvt.w*.s`]{.en}
+- [`rtz` trunca cap a zero, com la conversió de C; sense `rtz`, s'arrodoneix segons `frm` (per defecte, al més pròxim; empat, al parell)]{.ca}[`rtz` trunca hacia cero, como la conversión de C; sin `rtz`, se redondea según `frm` (por defecto, al más próximo; empate, al par)]{.es}[`rtz` truncates towards zero, like the C conversion; without `rtz`, rounding follows `frm` (by default, to nearest; ties to even)]{.en}
 ::::
 
 :::: {.box .traps}
+
 ## [Excepcions i interrupcions]{.ca}[Excepciones e interrupciones]{.es}[Exceptions and interrupts]{.en}
 
 ### [Instruccions]{.ca}[Instrucciones]{.es}[Instructions]{.en}
@@ -318,13 +352,15 @@ addEventListener("hashchange", show); show();
 | `mtval` | [Informació addicional (p. ex. l'adreça que ha fallat)]{.ca}[Información adicional (p. ej. la dirección que ha fallado)]{.es}[Additional information (e.g. the faulting address)]{.en} |
 | `mtvec` | [Adreça de l'RSE: BASE (bits 31:2), MODE (bits 1:0)]{.ca}[Dirección de la RSE: BASE (bits 31:2), MODE (bits 1:0)]{.es}[RSE (handler) address: BASE (bits 31:2), MODE (bits 1:0)]{.en} |
 
-[MODE = 0, directe: tot salta a BASE. MODE = 1, vectoritzat: les interrupcions salten a BASE + 4 × causa.]{.ca}[MODE = 0, directo: todo salta a BASE. MODE = 1, vectorizado: las interrupciones saltan a BASE + 4 × causa.]{.es}[MODE = 0, direct: everything jumps to BASE. MODE = 1, vectored: interrupts jump to BASE + 4 × cause.]{.en}
+- [**MODE = 0, directe**: tot salta a BASE]{.ca}[**MODE = 0, directo**: todo salta a BASE]{.es}[**MODE = 0, direct**: everything jumps to BASE]{.en}
+- [**MODE = 1, vectoritzat**: les interrupcions salten a BASE + 4 × causa.]{.ca}[**MODE = 1, vectorizado**: las interrupciones saltan a BASE + 4 × causa]{.es}[**MODE = 1, vectored**: interrupts jump to BASE + 4 × cause]{.en}
 ::::
 
 :::::
 ::::: col
 
 :::: {.box .causes}
+
 ## [Codis de `mcause`]{.ca}[Códigos de `mcause`]{.es}[`mcause` codes]{.en}
 
 | Bit 31 | [Codi]{.ca}[Código]{.es}[Code]{.en} | [Causa]{.ca .es}[Cause]{.en} |
@@ -340,6 +376,7 @@ addEventListener("hashchange", show); show();
 ::::
 
 :::: {.box .rars}
+
 ## [Simulador RARS]{.ca .es}[RARS simulator]{.en}
 
 ### [Crides al sistema (`ecall`)]{.ca}[Llamadas al sistema (`ecall`)]{.es}[System calls (`ecall`)]{.en}
@@ -362,7 +399,7 @@ addEventListener("hashchange", show); show();
 | `.space n` | [Reserva n bytes]{.ca .es}[Reserves n bytes]{.en} |
 | `.byte` / `.half` | [Valors de 8 / 16 bits]{.ca}[Valores de 8 / 16 bits]{.es}[8 / 16-bit values]{.en} |
 | `.word` / `.dword` | [Valors de 32 / 64 bits]{.ca}[Valores de 32 / 64 bits]{.es}[32 / 64-bit values]{.en} |
-| `.float` | [Valors en coma flotant de precisió simple]{.ca}[Valores en coma flotante de precisión simple]{.es}[Single-precision floating-point values]{.en} |
+| `.float` / `.double` | [Valors en coma flotant de 32 / 64 bits]{.ca}[Valores en coma flotante de 32 / 64 bits]{.es}[32 / 64-bit floating-point values]{.en} |
 | [`.asciz "cadena"`]{.ca .es}[`.asciz "string"`]{.en} | [Cadena acabada amb el caràcter nul]{.ca}[Cadena acabada con el carácter nulo]{.es}[Null-terminated string]{.en} |
 
 ### [Mapa de memòria]{.ca}[Mapa de memoria]{.es}[Memory map]{.en}
@@ -371,7 +408,7 @@ addEventListener("hashchange", show); show();
 |:---|:------|
 | `0x00400000` | [`.text`: codi]{.ca}[`.text`: código]{.es}[`.text`: code]{.en} |
 | `0x10010000` | [`.data`: variables globals]{.ca}[`.data`: variables globales]{.es}[`.data`: global variables]{.en} |
-| `0x7FFFEFFC` | [Valor inicial de `sp`; la pila creix cap a adreces baixes]{.ca}[Valor inicial de `sp`; la pila crece hacia direcciones bajas]{.es}[Initial value of `sp`; the stack grows towards lower addresses]{.en} |
+| `0x7fffeffc` | [Valor inicial de `sp`; la pila creix cap a adreces baixes]{.ca}[Valor inicial de `sp`; la pila crece hacia direcciones bajas]{.es}[Initial value of `sp`; the stack grows towards lower addresses]{.en} |
 
 ### [Particularitats]{.ca}[Particularidades]{.es}[Particularities]{.en}
 

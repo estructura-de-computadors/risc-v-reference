@@ -1,20 +1,20 @@
 /* SPDX-FileCopyrightText: 2026 Pedro J. Martinez-Ferrer
    SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 
-/* One colour for each table */
+/* One colour for each table, in page order; neighbouring tables must be easy to tell apart */
 .registers { --c: #1f5fa8; --bg: #e0e9f3; }
 .notation  { --c: #56626e; --bg: #e7e9eb; }
 .base      { --c: #0b6b7a; --bg: #ddeaec; }
+.formats   { --c: #74409a; --bg: #ece4f1; }
+.encoding  { --c: #2c7438; --bg: #e1ece3; }
 .jumps     { --c: #ad4a12; --bg: #f4e6de; }
-.pseudo    { --c: #2c7438; --bg: #e1ece3; }
 .mul       { --c: #a0326c; --bg: #f2e2ea; }
-.fregs     { --c: #2f3b52; --bg: #e2e4e7; }
-.float     { --c: #b02a37; --bg: #f4e1e3; }
+.pseudo    { --c: #1a6f62; --bg: #dfebe9; }
 .ieee      { --c: #855700; --bg: #eee7db; }
-.formats   { --c: #5b4b9e; --bg: #e8e6f1; }
-.encoding  { --c: #74409a; --bg: #ece4f1; }
-.traps     { --c: #7a4a2b; --bg: #ece6e1; }
-.causes    { --c: #965c38; --bg: #f3ece8; }
+.fregs     { --c: #2a4d7f; --bg: #e1e6ed; }
+.float     { --c: #b02a37; --bg: #f4e1e3; }
+.traps     { --c: #5b4b9e; --bg: #e8e6f1; }
+.causes    { --c: #7a4a2b; --bg: #ece6e1; }
 .rars      { --c: #51691c; --bg: #e7eadf; }
 
 /* Languages */
@@ -56,21 +56,28 @@ td:first-child code { font-weight: bold; }
 
 /* .ops: instruction tables share column widths, so only the first one in a box has a header */
 .ops table { table-layout: fixed; }
-.ops tr > :nth-child(1) { width: 30.5%; }
-.ops tr > :nth-child(2) { width: 38%; }
-.ops tr > :nth-child(3) { width: 25.5%; }
-.ops tr > :nth-child(4) { width: 6%; padding-left: 0; padding-right: 0; }
+.ops tr > :nth-child(1) { width: 31%; }
+.ops tr > :nth-child(2) { width: 34.7%; }
+.ops tr > :nth-child(3) { width: 28%; }
+.ops tr > :nth-child(4) { width: 6.3%; padding-left: 0; padding-right: 0; }
+.jumps tr > :nth-child(1) { width: 25.7%; }
+.jumps tr > :nth-child(2) { width: 48.3%; }
+.jumps tr > :nth-child(3) { width: 19.7%; }
+.mul tr > :nth-child(1) { width: 25.5%; }
+.mul tr > :nth-child(2) { width: 43%; }
+.mul tr > :nth-child(3) { width: 25.2%; }
 .float tr > :nth-child(1) { width: 33.5%; }
 .float tr > :nth-child(2) { width: 37%; }
-.float tr > :nth-child(3) { width: 23.5%; }
+.float tr > :nth-child(3) { width: 23%; }
 
 /* .pseudo: the last table has fixed column widths */
 .pseudo table:last-of-type { table-layout: fixed; }
-.pseudo table:last-of-type th:nth-child(1) { width: 27.5%; }
-.pseudo table:last-of-type th:nth-child(2) { width: 33%; }
+.pseudo table:last-of-type th:nth-child(1) { width: 28.5%; }
+.pseudo table:last-of-type th:nth-child(2) { width: 30%; }
 
-/* Bit fields: one column per bit, plus one for the format letter */
+/* Bit fields */
 table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
+.formats table.bits { table-layout: auto; }
 .bits td, .bits th { padding: .2em 0; text-align: center; font-size: .85em; white-space: nowrap; }
 .bits th { border: 0; font-size: 1em; }
 .bits tr:first-child td { border: 0; padding: 0; color: #495057; }
@@ -114,6 +121,8 @@ table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
   }
   body { font-size: 6.8pt; }
   th, td { padding-top: .16em; padding-bottom: .16em; }
+  .box { margin-bottom: .6em; }
+  .box:last-child { margin-bottom: 0; }
   .nav { display: none; }
   .rights { position: running(rights); text-align: right; }
   .rights a { text-decoration: none; }
@@ -121,6 +130,6 @@ table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
   header { position: running(header); }
   header h1 { font-size: 9pt; }
   header p { font-size: 7pt; }
-  .side { display: grid; grid-template-columns: .84fr 1.28fr 1.28fr; gap: 0 1.5mm; }
-  .side + .side { break-before: page; grid-template-columns: 1.3fr 1.1fr 1fr; }
+  .side { display: grid; grid-template-columns: .67fr 1fr 1.14fr; gap: 0 1.5mm; }
+  .side + .side { break-before: page; grid-template-columns: 1.33fr 1.46fr 1fr; }
 }
