@@ -1,5 +1,5 @@
 ---
-# SPDX-FileCopyrightText: 2026 Pedro J. Martinez-Ferrer
+# SPDX-FileCopyrightText: 2027 Pedro J. Martinez-Ferrer
 # SPDX-License-Identifier: CC-BY-NC-SA-4.0
 pagetitle: RISC-V · EC · FIB · UPC
 title: '[Guia de referència RISC-V (RV32IMF_Zicsr i RARS)]{.ca}
@@ -14,7 +14,7 @@ subtitle: Estructura de Computadors (EC) · Facultat d'Informàtica de Barcelona
 :::
 
 ::: rights
-© 2026 Pedro J. Martinez-Ferrer [i professorat d'EC]{.ca}[y profesorado de EC]{.es}[and EC teaching staff]{.en} · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [GitHub](https://github.com/estructura-de-computadors/risc-v-reference)
+© 2027 Pedro J. Martinez-Ferrer [i professorat d'EC]{.ca}[y profesorado de EC]{.es}[and EC teaching staff]{.en} · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [GitHub](https://github.com/estructura-de-computadors/risc-v-reference)
 :::
 ::::
 
@@ -128,9 +128,9 @@ addEventListener("hashchange", show); show();
 | `lhu   rd, offset(rs1)`  | rd ← ZeroExt(M~h~[rs1 + SignExt(offset)]) | *load half unsigned* | I     |
 | `lb    rd, offset(rs1)`  | rd ← SignExt(M~b~[rs1 + SignExt(offset)]) | *load byte*          | I     |
 | `lbu   rd, offset(rs1)`  | rd ← ZeroExt(M~b~[rs1 + SignExt(offset)]) | *load byte unsigned* | I     |
-| `sw    rs2, offset(rs1)` | M~w~[rs1 + SignExt(offset)] ← rs2         | *store word*         | S     |
-| `sh    rs2, offset(rs1)` | M~h~[rs1 + SignExt(offset)] ← rs2[15:0]   | *store half*         | S     |
-| `sb    rs2, offset(rs1)` | M~b~[rs1 + SignExt(offset)] ← rs2[7:0]    | *store byte*         | S     |
+| `sw    rs2, offset(rs1)` | M~w~[rs1 + SignExt(offset)]<br class="pdf"> ← rs2         | *store word*         | S     |
+| `sh    rs2, offset(rs1)` | M~h~[rs1 + SignExt(offset)]<br class="pdf"> ← rs2[15:0]   | *store half*         | S     |
+| `sb    rs2, offset(rs1)` | M~b~[rs1 + SignExt(offset)]<br class="pdf"> ← rs2[7:0]    | *store byte*         | S     |
 ::::
 
 :::::
@@ -183,9 +183,9 @@ addEventListener("hashchange", show); show();
 | `beq  rs1, rs2, label` | rs1 == rs2 ? PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
 | `bne  rs1, rs2, label` | rs1 != rs2 ? PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
 | `blt  rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
-| `bge  rs1, rs2, label` | rs1 >= rs2 ? PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
-| `bltu rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
-| `bgeu rs1, rs2, label` | rs1 >= rs2 ? PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
+| `bge  rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
+| `bltu rs1, rs2, label` | rs1 < rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
+| `bgeu rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
 
 ### [Salt incondicional]{.ca}[Salto incondicional]{.es}[Unconditional jump]{.en}
 
@@ -407,7 +407,7 @@ addEventListener("hashchange", show); show();
 | [Adreça]{.ca}[Dirección]{.es}[Address]{.en} | [Contingut]{.ca}[Contenido]{.es}[Contents]{.en} |
 |:---|:------|
 | `0x00400000` | [`.text`: codi]{.ca}[`.text`: código]{.es}[`.text`: code]{.en} |
-| `0x10010000` | [`.data`: variables globals]{.ca}[`.data`: variables globales]{.es}[`.data`: global variables]{.en} |
+| `0x10010000` | [`.data`: variables globals (32 i 64 bits)]{.ca}[`.data`: variables globales (32 y 64 bits)]{.es}[`.data`: global variables (32 and 64 bits)]{.en} |
 | `0x7fffeffc` | [Valor inicial de `sp`; la pila creix cap a adreces baixes]{.ca}[Valor inicial de `sp`; la pila crece hacia direcciones bajas]{.es}[Initial value of `sp`; the stack grows towards lower addresses]{.en} |
 
 ### [Particularitats]{.ca}[Particularidades]{.es}[Particularities]{.en}
