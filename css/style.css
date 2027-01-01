@@ -1,0 +1,126 @@
+/* SPDX-FileCopyrightText: 2026 Pedro J. Martinez-Ferrer
+   SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
+
+/* One colour for each table */
+.registers { --c: #1f5fa8; --bg: #e0e9f3; }
+.notation  { --c: #56626e; --bg: #e7e9eb; }
+.base      { --c: #0b6b7a; --bg: #ddeaec; }
+.jumps     { --c: #ad4a12; --bg: #f4e6de; }
+.pseudo    { --c: #2c7438; --bg: #e1ece3; }
+.mul       { --c: #a0326c; --bg: #f2e2ea; }
+.fregs     { --c: #2f3b52; --bg: #e2e4e7; }
+.float     { --c: #b02a37; --bg: #f4e1e3; }
+.ieee      { --c: #855700; --bg: #eee7db; }
+.formats   { --c: #5b4b9e; --bg: #e8e6f1; }
+.encoding  { --c: #74409a; --bg: #ece4f1; }
+.traps     { --c: #7a4a2b; --bg: #ece6e1; }
+.causes    { --c: #965c38; --bg: #f3ece8; }
+.rars      { --c: #51691c; --bg: #e7eadf; }
+
+/* Languages */
+.ca, .es, .en { display: none; }
+[lang=ca] .ca, [lang=es] .es, [lang=en] .en { display: inline; }
+
+* { box-sizing: border-box; }
+/* DejaVu has every symbol used here in text and in code */
+@font-face { font-family: "DejaVu Sans"; src: url(../fonts/DejaVuSans.woff2); }
+@font-face { font-family: "DejaVu Sans"; src: url(../fonts/DejaVuSans-Bold.woff2); font-weight: bold; }
+@font-face { font-family: "DejaVu Sans"; src: url(../fonts/DejaVuSans-Oblique.woff2); font-style: italic; }
+@font-face { font-family: "DejaVu Sans"; src: url(../fonts/DejaVuSans-BoldOblique.woff2); font-weight: bold; font-style: italic; }
+@font-face { font-family: "DejaVu Sans Mono"; src: url(../fonts/DejaVuSansMono.woff2); }
+@font-face { font-family: "DejaVu Sans Mono"; src: url(../fonts/DejaVuSansMono-Bold.woff2); font-weight: bold; }
+body { font-family: "DejaVu Sans", Verdana, sans-serif; margin: 0; color: #212529; line-height: 1.25; }
+code { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .92em; white-space: pre; }
+sub, sup { font-size: .7em; line-height: 0; }
+.bar { text-decoration: overline; }
+header h1, header p, .top p { margin: 0; }
+.rights a { color: inherit; }
+
+.box { border: 1px solid var(--c); margin: 0 0 .7em; }
+.box h2 { margin: 0; padding: .25em .6em; font-size: 1.15em; color: #fff; background: var(--c); }
+.box h3 { margin: 0; padding: .25em .7em; font-size: 1em; color: var(--c); background: var(--bg); }
+.box p { margin: .3em .7em .4em; font-size: .93em; }
+.box p code, .box li code { font-weight: bold; }
+.box ul { margin: .3em .7em .4em; padding-left: 1em; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .2em .35em; text-align: left; vertical-align: top; }
+th:first-child, td:first-child { padding-left: .7em; }
+th { font-size: .85em; color: var(--c); border-bottom: 1px solid var(--c); }
+td { border-bottom: 1px solid #dee2e6; }
+tr:last-child td { border-bottom: 0; }
+td:first-child code { font-weight: bold; }
+/* Register tables: the ABI names must be in bold */
+.registers td:first-child code, .fregs td:first-child code { font-weight: normal; }
+.registers td:nth-child(2) code, .fregs td:nth-child(2) code { font-weight: bold; }
+
+/* .ops: instruction tables share column widths, so only the first one in a box has a header */
+.ops table { table-layout: fixed; }
+.ops tr > :nth-child(1) { width: 30.5%; }
+.ops tr > :nth-child(2) { width: 38%; }
+.ops tr > :nth-child(3) { width: 25.5%; }
+.ops tr > :nth-child(4) { width: 6%; padding-left: 0; padding-right: 0; }
+.float tr > :nth-child(1) { width: 33.5%; }
+.float tr > :nth-child(2) { width: 37%; }
+.float tr > :nth-child(3) { width: 23.5%; }
+
+/* .pseudo: the last table has fixed column widths */
+.pseudo table:last-of-type { table-layout: fixed; }
+.pseudo table:last-of-type th:nth-child(1) { width: 27.5%; }
+.pseudo table:last-of-type th:nth-child(2) { width: 33%; }
+
+/* Bit fields: one column per bit, plus one for the format letter */
+table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
+.bits td, .bits th { padding: .2em 0; text-align: center; font-size: .85em; white-space: nowrap; }
+.bits th { border: 0; font-size: 1em; }
+.bits tr:first-child td { border: 0; padding: 0; color: #495057; }
+.bits td[class] { border: 1px solid; }
+.bits .a { color: #664d03; background: #fff3cd; }
+.bits .b { color: #084298; background: #cfe2ff; }
+.bits .g { color: #0a3622; background: #d1e7dd; }
+.bits .r { color: #842029; background: #f8d7da; }
+
+/* Web: a single narrow column */
+@media screen {
+  body { max-width: 50rem; margin: 0 auto; padding: 1rem; font-size: 13px; }
+  header { margin: 0 0 1rem; }
+  header h1 { font-size: 1.6rem; }
+  header p { margin: .2rem 0 0; font-size: 1.15em; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 1em 0; }
+  .rights { color: #56626e; }
+  .nav a { margin-right: .8em; color: #1f5fa8; }
+  [lang=ca] [href="#ca"], [lang=es] [href="#es"], [lang=en] [href="#en"] { font-weight: bold; text-decoration: none; }
+}
+
+/* In mobile phones each instruction becomes a small block, so nothing scrolls sideways */
+@media screen and (max-width: 40rem) {
+  body { padding: .5rem; }
+  .ops thead, .pseudo thead { display: none; }
+  .ops table, .ops tbody, .pseudo table, .pseudo tbody { display: block; }
+  .ops tr, .pseudo tr { display: grid; grid-template-columns: 1fr auto; padding: .25em .7em; border-bottom: 1px solid #dee2e6; }
+  .box.ops td, .box.pseudo td { width: auto; padding: .1em 0; border: 0; grid-column: 1 / -1; }
+  .box.ops td:nth-child(1) { grid-area: 1 / 1; }
+  .box.ops td:nth-child(4) { grid-area: 1 / 2; }
+  .bits td { font-size: .62em; }
+  .encoding td, .encoding th { padding-left: .2em; padding-right: .2em; }
+}
+
+/* PDF constraints: one A4 sheet, two sides, and three columns */
+@media print {
+  @page {
+    size: A4 landscape; margin: 10mm 6mm 6mm;
+    @top-left  { content: element(header); vertical-align: middle; }
+    @top-right { content: element(rights); vertical-align: middle; }
+  }
+  body { font-size: 6.8pt; }
+  th, td { padding-top: .16em; padding-bottom: .16em; }
+  .nav { display: none; }
+  .rights { position: running(rights); text-align: right; }
+  .rights a { text-decoration: none; }
+  .rights p::after { content: counter(page) " / " counter(pages); margin-left: 1.5em; font-weight: bold; font-size: 8pt; }
+  header { position: running(header); }
+  header h1 { font-size: 9pt; }
+  header p { font-size: 7pt; }
+  .side { display: grid; grid-template-columns: .84fr 1.28fr 1.28fr; gap: 0 1.5mm; }
+  .side + .side { break-before: page; grid-template-columns: 1.3fr 1.1fr 1fr; }
+}
