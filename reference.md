@@ -63,7 +63,7 @@ addEventListener("hashchange", show); show();
 | (ℤ), (ℕ) | [Operands enters (amb signe), naturals]{.ca}[Operandos enteros (con signo), naturales]{.es}[Integer (signed), natural (unsigned) operands]{.en} |
 | <<; >>, >>> | [Desplaçament a l'esquerra; dreta lògic, dreta aritmètic]{.ca}[Desplazamiento a la izquierda; derecha lógico, derecha aritmético]{.es}[Shift left; right logical, right arithmetic]{.en} |
 | ∧, ∨, ⊕, [x]{.bar} | [Operació bit a bit: *and*, *or*, *xor*, *not*]{.ca}[Operación bit a bit: *and*, *or*, *xor*, *not*]{.es}[Bitwise *and*, *or*, *xor*, *not*]{.en} |
-| c ? a : b | [Si c és cert, a; altrament, b]{.ca}[Si c es cierto, a; si no, b]{.es}[If c is true, a; otherwise, b]{.en} |
+| c ? a : b | [Si c és cert, a; si no, b]{.ca}[Si c es cierto, a; si no, b]{.es}[If c is true, a; otherwise, b]{.en} |
 | \@label | [Adreça de l'etiqueta (*label*)]{.ca}[Dirección de la etiqueta (*label*)]{.es}[Address of the label]{.en} |
 | hi~20~(), lo~12~() | [20 bits superiors, 12 bits inferiors d'un valor de 32 bits]{.ca}[20 bits superiores, 12 bits inferiores de un valor de 32 bits]{.es}[Upper 20 bits, lower 12 bits of a 32-bit value]{.en} |
 | `imm12`, `imm20` | [Immediats: 12 bits amb signe (−2048 a 2047), 20 bits superiors]{.ca}[Inmediatos: 12 bits con signo (−2048 a 2047), 20 bits superiores]{.es}[Immediates: signed 12 bits (−2048 to 2047), upper 20 bits]{.en} |
@@ -80,7 +80,7 @@ addEventListener("hashchange", show); show();
 
 ### [Aritmètica]{.ca}[Aritmética]{.es}[Arithmetic]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
 | `add   rd, rs1, rs2`   | rd ← rs1 + rs2            | *add*                  | R     |
 | `addi  rd, rs1, imm12` | rd ← rs1 + SignExt(imm12) | *add immediate*        | I     |
@@ -178,7 +178,7 @@ addEventListener("hashchange", show); show();
 
 ### [Salt condicional]{.ca}[Salto condicional]{.es}[Conditional branch]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
 | `beq  rs1, rs2, label` | rs1 == rs2 ? PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
 | `bne  rs1, rs2, label` | rs1 != rs2 ? PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
@@ -199,7 +199,7 @@ addEventListener("hashchange", show); show();
 
 ## [RV32M: multiplicació i divisió]{.ca}[RV32M: multiplicación y división]{.es}[RV32M: multiplication and division]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
 | `mul    rd, rs1, rs2` | rd ← (rs1 × rs2)\[31:0]                 | *multiply*                      | R     |
 | `mulh   rd, rs1, rs2` | rd ← (rs1 × rs2)\[63:32] (ℤ)            | *multiply high*                 | R     |
@@ -225,13 +225,13 @@ addEventListener("hashchange", show); show();
 |:---|:---|:-----|
 | `li   rd, imm12` | rd ← imm12             | `addi  rd, zero, imm12`                                              |
 | `li   rd, imm32` | rd ← imm32             | `lui   rd, hi_20(imm32)`<br>`addi  rd, rd, lo_12(imm32)`             |
-| `la   rd, label` | rd ← \@label           | `auipc rd, hi_20(@label - PC)`<br>`addi  rd, rd, lo_12(@label - PC)` |
+| `la   rd, label` | rd ← \@label           | `auipc rd, hi_20(@label-PC)`<br>`addi  rd, rd, lo_12(@label-PC)` |
 | `mv   rd, rs`    | rd ← rs                | `addi  rd, rs, 0`                                                    |
 | `not  rd, rs`    | rd ← [rs]{.bar}        | `xori  rd, rs, -1`                                                   |
 | `neg  rd, rs`    | rd ← −rs               | `sub   rd, zero, rs`                                                 |
 | `seqz rd, rs`    | rd ← (rs == 0) ? 1 : 0 | `sltiu rd, rs, 1`                                                    |
 
-- [`li`: si lo~12~ = 0, només cal `lui`]{.ca}[`li`: si lo~12~ = 0, basta con `lui`]{.es}[`li`: if lo~12~ = 0, `lui` is enough]{.en}
+- [`li`: si lo~12~ = 0, n'hi ha prou amb `lui`]{.ca}[`li`: si lo~12~ = 0, basta con `lui`]{.es}[`li`: if lo~12~ = 0, `lui` is enough]{.en}
 - [`li`, `la` i `call`: si lo~12~[11] = 1, hi~20~ s'incrementa en 1]{.ca}[`li`, `la` y `call`: si lo~12~[11] = 1, hi~20~ se incrementa en 1]{.es}[`li`, `la` and `call`: if lo~12~[11] = 1, hi~20~ is incremented by 1]{.en}
 
 ### [Salts]{.ca}[Saltos]{.es}[Branches and jumps]{.en}
@@ -307,7 +307,7 @@ addEventListener("hashchange", show); show();
 
 ## [RV32F: coma flotant]{.ca}[RV32F: coma flotante]{.es}[RV32F: floating point]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Tipus]{.ca}[Tipo]{.es}[Type]{.en} |
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
 | `flw       rd, offset(rs1)`  | rd ← M~w~[rs1 + SignExt(offset)]  | *float load word*           | I     |
 | `fsw       rs2, offset(rs1)` | M~w~[rs1 + SignExt(offset)] ← rs2 | *float store word*          | S     |
@@ -338,7 +338,7 @@ addEventListener("hashchange", show); show();
 | `csrrs      rd, csr, rs1` | rd ← csr; csr ← csr ∨ rs1                            |
 | `csrr       rd, csr`      | rd ← csr (pseudo: `csrrs rd, csr, zero`)             |
 | `csrw       csr, rs`      | csr ← rs (pseudo: `csrrw zero, csr, rs`)             |
-| `sfence.vma rs1, rs2` | [Invalida les entrades del TLB (`x0` = totes)]{.ca}[Invalida las entradas del TLB (`x0` = todas)]{.es}[Invalidates TLB entries (`x0` = all)]{.en} |
+| `sfence.vma rs1, rs2` | [Invalida les entrades del TLB (`zero` = totes)]{.ca}[Invalida las entradas del TLB (`zero` = todas)]{.es}[Invalidates TLB entries (`zero` = all)]{.en} |
 
 ### [Registres CSR]{.ca}[Registros CSR]{.es}[CSR registers]{.en}
 
@@ -353,7 +353,7 @@ addEventListener("hashchange", show); show();
 | `mtvec` | [Adreça de l'RSE: BASE (bits 31:2), MODE (bits 1:0)]{.ca}[Dirección de la RSE: BASE (bits 31:2), MODE (bits 1:0)]{.es}[RSE (handler) address: BASE (bits 31:2), MODE (bits 1:0)]{.en} |
 
 - [**MODE = 0, directe**: tot salta a BASE]{.ca}[**MODE = 0, directo**: todo salta a BASE]{.es}[**MODE = 0, direct**: everything jumps to BASE]{.en}
-- [**MODE = 1, vectoritzat**: les interrupcions salten a BASE + 4 × causa.]{.ca}[**MODE = 1, vectorizado**: las interrupciones saltan a BASE + 4 × causa]{.es}[**MODE = 1, vectored**: interrupts jump to BASE + 4 × cause]{.en}
+- [**MODE = 1, vectoritzat**: les interrupcions salten a BASE + 4 × causa]{.ca}[**MODE = 1, vectorizado**: las interrupciones saltan a BASE + 4 × causa]{.es}[**MODE = 1, vectored**: interrupts jump to BASE + 4 × cause]{.en}
 ::::
 
 :::::
@@ -381,7 +381,7 @@ addEventListener("hashchange", show); show();
 
 ### [Crides al sistema (`ecall`)]{.ca}[Llamadas al sistema (`ecall`)]{.es}[System calls (`ecall`)]{.en}
 
-| `a7` | [Servei]{.ca}[Servicio]{.es}[Service]{.en} | [Argument]{.ca}[Argumento]{.es}[Argument]{.en} | [Retorn]{.ca}[Retorno]{.es}[Result]{.en} |
+| `a7` | [Servei]{.ca}[Servicio]{.es}[Service]{.en} | [Argument]{.ca}[Argumento]{.es}[Argument]{.en} | [Retorn]{.ca}[Retorno]{.es}[Return]{.en} |
 |:---|:---|:------|:---|
 | `1` | print_int | [`a0` = enter]{.ca}[`a0` = entero]{.es}[`a0` = integer]{.en} | — |
 | `4` | print_string | [`a0` = adreça de la cadena]{.ca}[`a0` = dirección de la cadena]{.es}[`a0` = string address]{.en} | — |
@@ -393,7 +393,7 @@ addEventListener("hashchange", show); show();
 | [Directiva]{.ca .es}[Directive]{.en} | [Descripció]{.ca}[Descripción]{.es}[Description]{.en} |
 |:---|:------|
 | `.data` / `.text` | [Comença el segment de dades / de codi]{.ca}[Empieza el segmento de datos / de código]{.es}[Starts the data / code segment]{.en} |
-| [`.globl etiqueta`]{.ca .es}[`.globl label`]{.en} | [Fa visible l'etiqueta des d'altres fitxers]{.ca}[Hace visible la etiqueta desde otros ficheros]{.es}[Makes the label visible from other files]{.en} |
+| `.globl label` | [Fa visible l'etiqueta des d'altres fitxers]{.ca}[Hace visible la etiqueta desde otros ficheros]{.es}[Makes the label visible from other files]{.en} |
 | [`.eqv   nom, literal`]{.ca}[`.eqv   nombre, literal`]{.es}[`.eqv   name, literal`]{.en} | [Constant simbòlica]{.ca}[Constante simbólica]{.es}[Symbolic constant]{.en} |
 | `.align k` | [Alinea l'element següent a 2^k^ bytes]{.ca}[Alinea el elemento siguiente a 2^k^ bytes]{.es}[Aligns the next item to 2^k^ bytes]{.en} |
 | `.space n` | [Reserva n bytes]{.ca .es}[Reserves n bytes]{.en} |
@@ -412,12 +412,12 @@ addEventListener("hashchange", show); show();
 
 ### [Particularitats]{.ca}[Particularidades]{.es}[Particularities]{.en}
 
-- [No avalua expressions: `.space 400`, no pas `.space 100*4`.]{.ca}[No evalúa expresiones: `.space 400`, no `.space 100*4`.]{.es}[It does not evaluate expressions: `.space 400`, not `.space 100*4`.]{.en}
-- [`.eqv` no admet expressions ni valors negatius.]{.ca}[`.eqv` no admite expresiones ni valores negativos.]{.es}[`.eqv` accepts neither expressions nor negative values.]{.en}
-- [`la rd, label+4` no existeix: cal `la` i després `addi`.]{.ca}[`la rd, label+4` no existe: hay que usar `la` y después `addi`.]{.es}[`la rd, label+4` does not exist: use `la`, then `addi`.]{.en}
-- [`.dword` només alinea a 4 bytes: cal `.align 3` al davant.]{.ca}[`.dword` solo alinea a 4 bytes: hay que poner `.align 3` delante.]{.es}[`.dword` only aligns to 4 bytes: put `.align 3` before it.]{.en}
-- [`csrw` té els operands invertits: `csrw rs, csr`.]{.ca}[`csrw` tiene los operandos invertidos: `csrw rs, csr`.]{.es}[`csrw` takes its operands in reverse order: `csrw rs, csr`.]{.en}
-- [No té els CSR de mode M (`mepc`, `mcause`…).]{.ca}[No tiene los CSR de modo M (`mepc`, `mcause`…).]{.es}[It has no M-mode CSRs (`mepc`, `mcause`…).]{.en}
+- [No avalua expressions: `.space 400`, no `.space 100*4`]{.ca}[No evalúa expresiones: `.space 400`, no `.space 100*4`]{.es}[It does not evaluate expressions: `.space 400`, not `.space 100*4`]{.en}
+- [`.eqv` no admet expressions ni valors negatius]{.ca}[`.eqv` no admite expresiones ni valores negativos]{.es}[`.eqv` accepts neither expressions nor negative values]{.en}
+- [`la rd, label+4` no existeix: cal usar `la` i després `addi`]{.ca}[`la rd, label+4` no existe: hay que usar `la` y después `addi`]{.es}[`la rd, label+4` does not exist: use `la`, then `addi`]{.en}
+- [`.dword` només alinea a 4 bytes: cal posar `.align 3` davant]{.ca}[`.dword` solo alinea a 4 bytes: hay que poner `.align 3` delante]{.es}[`.dword` only aligns to 4 bytes: put `.align 3` before it]{.en}
+- [`csrw` té els operands invertits: `csrw rs, csr`]{.ca}[`csrw` tiene los operandos invertidos: `csrw rs, csr`]{.es}[`csrw` takes its operands in reverse order: `csrw rs, csr`]{.en}
+- [No té els CSR de mode M (`mepc`, `mcause`…)]{.ca}[No tiene los CSR de modo M (`mepc`, `mcause`…)]{.es}[It has no M-mode CSRs (`mepc`, `mcause`…)]{.en}
 ::::
 
 :::::

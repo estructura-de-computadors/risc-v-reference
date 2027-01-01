@@ -1,21 +1,22 @@
 /* SPDX-FileCopyrightText: 2026 Pedro J. Martinez-Ferrer
    SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 
-/* One colour for each table, in page order; neighbouring tables must be easy to tell apart */
-.registers { --c: #1f5fa8; --bg: #e0e9f3; }
+/* One colour for each table, in page order. Related tables share a hue, darker in the first one:
+   registers/fregs, base/pseudo, formats/encoding, ieee/float, traps/causes */
+.registers { --c: #17457f; --bg: #dfe5ed; }
 .notation  { --c: #56626e; --bg: #e7e9eb; }
-.base      { --c: #0b6b7a; --bg: #ddeaec; }
-.formats   { --c: #74409a; --bg: #ece4f1; }
-.encoding  { --c: #2c7438; --bg: #e1ece3; }
+.base      { --c: #115024; --bg: #dee6e0; }
+.formats   { --c: #502a7c; --bg: #e6e1ed; }
+.encoding  { --c: #8a48ad; --bg: #efe5f4; }
 .jumps     { --c: #ad4a12; --bg: #f4e6de; }
-.mul       { --c: #a0326c; --bg: #f2e2ea; }
-.pseudo    { --c: #1a6f62; --bg: #dfebe9; }
-.ieee      { --c: #855700; --bg: #eee7db; }
-.fregs     { --c: #2a4d7f; --bg: #e1e6ed; }
-.float     { --c: #b02a37; --bg: #f4e1e3; }
-.traps     { --c: #5b4b9e; --bg: #e8e6f1; }
-.causes    { --c: #7a4a2b; --bg: #ece6e1; }
-.rars      { --c: #51691c; --bg: #e7eadf; }
+.mul       { --c: #b02a78; --bg: #f4e1ec; }
+.pseudo    { --c: #25774a; --bg: #e0ece6; }
+.ieee      { --c: #871616; --bg: #eedede; }
+.fregs     { --c: #2a68ae; --bg: #e1eaf4; }
+.float     { --c: #bd2f3c; --bg: #f6e2e4; }
+.traps     { --c: #663f00; --bg: #eae4db; }
+.causes    { --c: #806400; --bg: #ede9db; }
+.rars      { --c: #0b6b7a; --bg: #ddeaec; }
 
 /* Languages */
 .ca, .es, .en { display: none; }
@@ -60,6 +61,8 @@ td:first-child code { font-weight: bold; }
 .ops tr > :nth-child(2) { width: 34.7%; }
 .ops tr > :nth-child(3) { width: 28%; }
 .ops tr > :nth-child(4) { width: 6.3%; padding-left: 0; padding-right: 0; }
+/* The heading is wider than its column: it extends to the left, over the free space of the previous heading */
+.ops th:nth-child(4) { direction: rtl; text-align: right; padding-right: .35em; white-space: nowrap; }
 .jumps tr > :nth-child(1) { width: 25.7%; }
 .jumps tr > :nth-child(2) { width: 48.3%; }
 .jumps tr > :nth-child(3) { width: 19.7%; }
