@@ -9,7 +9,7 @@ A two-page reference guide to 32-bit RISC-V assembly for the course *Estructura 
 
 ## 📚 Documents
 
-- Web page, in the three languages: [index.html](docs/index.html)
+- Web page, in the three languages: [estructura-de-computadors.github.io/risc-v-reference](https://estructura-de-computadors.github.io/risc-v-reference)
 - PDF in Catalan: [reference-ca.pdf](docs/reference-ca.pdf)
 - PDF in Spanish: [reference-es.pdf](docs/reference-es.pdf)
 - PDF in English: [reference-en.pdf](docs/reference-en.pdf)
@@ -57,6 +57,14 @@ Ideas and errors can be reported by email (see [Contact details](#-contact-detai
 2. Run `make` and look at the result in the three languages. Open the PDFs and the web page in both a wide and a narrow window. The build only checks the number of pages (two maximum) but not the content or the layout.
 
 Contributions are distributed under the same license as the reference guide.
+
+## 🔗 Related reference guides
+
+This educative guide belongs to a series:
+
+- [C reference guide](https://github.com/fonaments-dels-ordinadors/c-reference), for the course *Fonaments dels Ordinadors* (FO).
+- [RISC-V reference guide](https://github.com/estructura-de-computadors/risc-v-reference), for the course *Estructura de Computadors* (EC).
+- [x86 reference guide](https://github.com/pedromartinezferrer/x86-reference), for the course *Arquitectura de Computadors* (AC).
 
 ## 👏 Acknowledgements
 
