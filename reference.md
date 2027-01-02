@@ -44,7 +44,7 @@ addEventListener("hashchange", show); show();
 | `x8` | `s0`/`fp` | [Segur / Punter de marc (*frame pointer*)]{.ca}[Seguro / Puntero de marco (*frame pointer*)]{.es}[Saved / Frame pointer]{.en} | Callee |
 | `x9` | `s1` | [Segur]{.ca}[Seguro]{.es}[Saved]{.en} | Callee |
 | `x10`–`x11` | `a0`–`a1` | [Arguments / Valors de retorn]{.ca}[Argumentos / Valores de retorno]{.es}[Arguments / Return values]{.en} | Caller |
-| `x12`–`x17` | `a2`–`a7` | [Arguments]{.ca}[Argumentos]{.es}[Arguments]{.en} | Caller |
+| `x12`–`x17` | `a2`–`a7` | [Arguments]{.ca .en}[Argumentos]{.es} | Caller |
 | `x18`–`x27` | `s2`–`s11` | [Segurs]{.ca}[Seguros]{.es}[Saved]{.en} | Callee |
 | `x28`–`x31` | `t3`–`t6` | [Temporals]{.ca}[Temporales]{.es}[Temporaries]{.en} | Caller |
 
@@ -78,13 +78,13 @@ addEventListener("hashchange", show); show();
 ```{=html}
 <table class="bits stack">
 <tr><th>sp →</th><td class="b"><span class="ca">Var. locals (vectors, matrius, <i>structs</i>)</span><span class="es">Var. locales (vectores, matrices, <i>structs</i>)</span><span class="en">Local vars. (vectors, matrices, structs)</span></td><td><span class="ca">@ baixes</span><span class="es">@ bajas</span><span class="en">low @</span></td></tr>
-<tr><th></th><td class="g"><span class="ca">Registres segurs</span><span class="es">Registros seguros</span><span class="en">Saved registers</span> (<code>s0</code>, <code>s1</code>…)</td><td></td></tr>
-<tr><th>size−4(sp)</th><td class="a"><code>ra</code></td><td><span class="ca">@ altes</span><span class="es">@ altas</span><span class="en">high @</span></td></tr>
+<tr><th>&nbsp;</th><td class="g"><span class="ca">Registres segurs</span><span class="es">Registros seguros</span><span class="en">Saved registers</span> (<code>s0</code>, <code>s1</code>…)</td><td></td></tr>
+<tr><th>size−4(sp) →</th><td class="a"><code>ra</code></td><td><span class="ca">@ altes</span><span class="es">@ altas</span><span class="en">high @</span></td></tr>
 </table>
 ```
 
-- [Variables locals en ordre de declaració i alineades; escalars només si s'usa `&` o falten registres]{.ca}[Variables locales en orden de declaración y alineadas; escalares sólo si se usa `&` o faltan registros]{.es}[Local variables in declaration order and aligned; scalars only if `&` is used or registers run out]{.en}
-- [`ra`: es guarda només si la subrutina en crida una altra]{.ca}[`ra`: se guarda solo si la subrutina llama a otra]{.es}[`ra`: saved only if the subroutine calls another one]{.en}
+- [**Variables locals** en ordre de declaració i alineades; **escalars** si s'usa `&` o falten registres]{.ca}[**Variables locales** en orden de declaración y alineadas; **escalares** si se usa `&` o faltan registros]{.es}[**Local variables** in declaration order and aligned; **scalars** if `&` is used or registers run out]{.en}
+- [`ra`: es guarda només si la subrutina en crida una altra]{.ca}[`ra`: se guarda sólo si la subrutina llama a otra]{.es}[`ra`: saved only if the subroutine calls another one]{.en}
 - [`size`: múltiple de 4; `addi sp, sp, -size` a l'inici i `addi sp, sp, size` al final]{.ca}[`size`: múltiplo de 4; `addi sp, sp, -size` al inicio y `addi sp, sp, size` al final]{.es}[`size`: multiple of 4; `addi sp, sp, -size` at the start and `addi sp, sp, size` at the end]{.en}
 ::::
 
@@ -178,7 +178,7 @@ addEventListener("hashchange", show); show();
 
 ## [Codificació]{.ca}[Codificación]{.es}[Encoding]{.en}
 
-| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Format]{.ca}[Formato]{.es}[Format]{.en} | opcode | funct3 | funct7 |
+| [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Format]{.ca .en}[Formato]{.es} | opcode | funct3 | funct7 |
 |:------|:-:|:-:|:-:|:-:|
 | `add  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x00` |
 | `sub  rd, rs1, rs2`     | R      | `0x33` | `0x0`  | `0x20` |
@@ -197,12 +197,12 @@ addEventListener("hashchange", show); show();
 
 | [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
-| `beq  rs1, rs2, label` | rs1 == rs2 ?<br class="pdf">PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
-| `bne  rs1, rs2, label` | rs1 != rs2 ?<br class="pdf">PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
-| `blt  rs1, rs2, label` | rs1 < rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
-| `bge  rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
-| `bltu rs1, rs2, label` | rs1 < rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
-| `bgeu rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
+| `beq  rs1, rs2, label` | rs1 == rs2 ? <br class="pdf">PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
+| `bne  rs1, rs2, label` | rs1 != rs2 ? <br class="pdf">PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
+| `blt  rs1, rs2, label` | rs1 < rs2 ? <br class="pdf">PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
+| `bge  rs1, rs2, label` | rs1 >= rs2 ? <br class="pdf">PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
+| `bltu rs1, rs2, label` | rs1 < rs2 ? <br class="pdf">PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
+| `bgeu rs1, rs2, label` | rs1 >= rs2 ? <br class="pdf">PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
 
 ### [Salt incondicional]{.ca}[Salto incondicional]{.es}[Unconditional jump]{.en}
 
@@ -232,7 +232,7 @@ addEventListener("hashchange", show); show();
 :::::: side
 ::::: col
 
-:::: {.box .pseudo}
+:::: {.box .pseudo .ops}
 
 ## [Pseudoinstruccions]{.ca}[Pseudoinstrucciones]{.es}[Pseudoinstructions]{.en}
 
@@ -291,13 +291,13 @@ addEventListener("hashchange", show); show();
 
 | [E simple]{.ca .es}[Single E]{.en} | [E doble]{.ca .es}[Double E]{.en} | F | [Valor]{.ca .es}[Value]{.en} |
 |:---|:---|:---|:------|
-| 0 | 0 | 0 | [Zero: ±0]{.ca}[Cero: ±0]{.es}[Zero: ±0]{.en} |
+| 0 | 0 | 0 | [Zero]{.ca .en}[Cero]{.es}: ±0 |
 | 0 | 0 | ≠ 0 | [Subnormal: (−1)^S^ × 0,F × 2^1−bias^]{.ca .es}[Subnormal: (−1)^S^ × 0.F × 2^1−bias^]{.en} |
 | [1 a 254]{.ca .es}[1 to 254]{.en} | [1 a 2046]{.ca .es}[1 to 2046]{.en} | [qualsevol]{.ca}[cualquiera]{.es}[any]{.en} | [Normalitzat: (−1)^S^ × 1,F × 2^E−bias^]{.ca}[Normalizado: (−1)^S^ × 1,F × 2^E−bias^]{.es}[Normalized: (−1)^S^ × 1.F × 2^E−bias^]{.en} |
-| 255 | 2047 | 0 | [Infinit: ±∞]{.ca}[Infinito: ±∞]{.es}[Infinity: ±∞]{.en} |
+| 255 | 2047 | 0 | [Infinit]{.ca}[Infinito]{.es}[Infinity]{.en}: ±∞ |
 | 255 | 2047 | ≠ 0 | NaN |
 
-- [Biaix (*bias*): 127 en precisió simple, 1023 en precisió doble]{.ca}[Sesgo (*bias*): 127 en precisión simple, 1023 en precisión doble]{.es}[Bias: 127 in single precision, 1023 in double precision]{.en}
+- [**Biaix** (*bias*): 127 en precisió simple, 1023 en precisió doble]{.ca}[**Sesgo** (*bias*): 127 en precisión simple, 1023 en precisión doble]{.es}[**Bias**: 127 in single precision, 1023 in double precision]{.en}
 ::::
 
 :::::
@@ -312,7 +312,7 @@ addEventListener("hashchange", show); show();
 | `f0`–`f7` | `ft0`–`ft7` | [Temporals]{.ca}[Temporales]{.es}[Temporaries]{.en} | Caller |
 | `f8`–`f9` | `fs0`–`fs1` | [Segurs]{.ca}[Seguros]{.es}[Saved]{.en} | Callee |
 | `f10`–`f11` | `fa0`–`fa1` | [Arguments / Valors de retorn]{.ca}[Argumentos / Valores de retorno]{.es}[Arguments / Return values]{.en} | Caller |
-| `f12`–`f17` | `fa2`–`fa7` | [Arguments]{.ca}[Argumentos]{.es}[Arguments]{.en} | Caller |
+| `f12`–`f17` | `fa2`–`fa7` | [Arguments]{.ca .en}[Argumentos]{.es} | Caller |
 | `f18`–`f27` | `fs2`–`fs11` | [Segurs]{.ca}[Seguros]{.es}[Saved]{.en} | Callee |
 | `f28`–`f31` | `ft8`–`ft11` | [Temporals]{.ca}[Temporales]{.es}[Temporaries]{.en} | Caller |
 
@@ -338,7 +338,7 @@ addEventListener("hashchange", show); show();
 | `fcvt.wu.s rd, rs1, rtz` | rd ← (unsigned) rs1 | [*flotant → natural*]{.ca}[*flotante → natural*]{.es}[*float → natural*]{.en} | R |
 | `fmv.s     rd, rs` | rd ← rs | pseudo: `fsgnj.s rd, rs, rs` | |
 
-- [Són registres enters: rs1 a `flw`, `fsw` i `fcvt.s.*`; rd a `flt.s` i `fcvt.w*.s`]{.ca}[Son registros enteros: rs1 en `flw`, `fsw` y `fcvt.s.*`; rd en `flt.s` y `fcvt.w*.s`]{.es}[Integer registers: rs1 in `flw`, `fsw` and `fcvt.s.*`; rd in `flt.s` and `fcvt.w*.s`]{.en}
+- [Són **registres enters**: rs1 a `flw`, `fsw` i `fcvt.s.*`; rd a `flt.s` i `fcvt.w*.s`]{.ca}[Son **registros enteros**: rs1 en `flw`, `fsw` y `fcvt.s.*`; rd en `flt.s` y `fcvt.w*.s`]{.es}[**Integer registers** are: rs1 in `flw`, `fsw` and `fcvt.s.*`; rd in `flt.s` and `fcvt.w*.s`]{.en}
 - [`rtz` trunca cap a zero, com la conversió de C; sense `rtz`, s'arrodoneix segons `frm` (per defecte, al més pròxim; empat, al parell)]{.ca}[`rtz` trunca hacia cero, como la conversión de C; sin `rtz`, se redondea según `frm` (por defecto, al más próximo; empate, al par)]{.es}[`rtz` truncates towards zero, like the C conversion; without `rtz`, rounding follows `frm` (by default, to nearest; ties to even)]{.en}
 ::::
 
@@ -351,7 +351,7 @@ addEventListener("hashchange", show); show();
 | [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} |
 |:---|:------|
 | `ecall` | [Crida al sistema: provoca una excepció]{.ca}[Llamada al sistema: provoca una excepción]{.es}[System call: raises an exception]{.en} |
-| `mret` | [MIE ← MPIE; MPIE ← 1; mode ← MPP; MPP ← U; PC ← mepc]{.ca}[MIE ← MPIE; MPIE ← 1; modo ← MPP; MPP ← U; PC ← mepc]{.es}[MIE ← MPIE; MPIE ← 1; mode ← MPP; MPP ← U; PC ← mepc]{.en} |
+| `mret` | MIE ← MPIE; MPIE ← 1; [mode]{.ca .en}[modo]{.es} ← MPP; MPP ← U; PC ← mepc |
 | `csrrs      rd, csr, rs1` | rd ← csr; csr ← csr ∨ rs1                            |
 | `csrr       rd, csr`      | rd ← csr (pseudo: `csrrs rd, csr, zero`)             |
 | `csrw       csr, rs`      | csr ← rs (pseudo: `csrrw zero, csr, rs`)             |
@@ -361,16 +361,16 @@ addEventListener("hashchange", show); show();
 
 | [Registre]{.ca}[Registro]{.es}[Register]{.en} | [Contingut]{.ca}[Contenido]{.es}[Contents]{.en} |
 |:---|:------|
-| `mstatus` | [Estat global: MIE (bit 3), MPIE (bit 7), MPP (bits 12:11)]{.ca}[Estado global: MIE (bit 3), MPIE (bit 7), MPP (bits 12:11)]{.es}[Global status: MIE (bit 3), MPIE (bit 7), MPP (bits 12:11)]{.en} |
-| `mie` | [Màscares d'interrupció: MTIE (bit 7), MEIE (bit 11)]{.ca}[Máscaras de interrupción: MTIE (bit 7), MEIE (bit 11)]{.es}[Interrupt masks: MTIE (bit 7), MEIE (bit 11)]{.en} |
-| `mip` | [Peticions pendents: MTIP (bit 7), MEIP (bit 11)]{.ca}[Peticiones pendientes: MTIP (bit 7), MEIP (bit 11)]{.es}[Pending requests: MTIP (bit 7), MEIP (bit 11)]{.en} |
+| `mstatus` | [Estat global]{.ca}[Estado global]{.es}[Global status]{.en}: MIE (bit 3), MPIE (bit 7), MPP (bits 12:11) |
+| `mie` | [Màscares d'interrupció]{.ca}[Máscaras de interrupción]{.es}[Interrupt masks]{.en}: MTIE (bit 7), MEIE (bit 11) |
+| `mip` | [Peticions pendents]{.ca}[Peticiones pendientes]{.es}[Pending requests]{.en}: MTIP (bit 7), MEIP (bit 11) |
 | `mcause` | [Causa: bit 31 = 1 si és interrupció; bits 30:0, codi]{.ca}[Causa: bit 31 = 1 si es interrupción; bits 30:0, código]{.es}[Cause: bit 31 = 1 if interrupt; bits 30:0, code]{.en} |
 | `mepc` | [Adreça de retorn]{.ca}[Dirección de retorno]{.es}[Return address]{.en} |
 | `mtval` | [Informació addicional (p. ex. l'adreça que ha fallat)]{.ca}[Información adicional (p. ej. la dirección que ha fallado)]{.es}[Additional information (e.g. the faulting address)]{.en} |
-| `mtvec` | [Adreça de l'RSE: BASE (bits 31:2), MODE (bits 1:0)]{.ca}[Dirección de la RSE: BASE (bits 31:2), MODE (bits 1:0)]{.es}[RSE (handler) address: BASE (bits 31:2), MODE (bits 1:0)]{.en} |
+| `mtvec` | [Adreça de l'RSE]{.ca}[Dirección de la RSE]{.es}[RSE (handler) address]{.en}: BASE (bits 31:2), MODE (bits 1:0) |
 
-- [**MODE = 0, directe**: tot salta a BASE]{.ca}[**MODE = 0, directo**: todo salta a BASE]{.es}[**MODE = 0, direct**: everything jumps to BASE]{.en}
-- [**MODE = 1, vectoritzat**: les interrupcions salten a BASE + 4 × causa]{.ca}[**MODE = 1, vectorizado**: las interrupciones saltan a BASE + 4 × causa]{.es}[**MODE = 1, vectored**: interrupts jump to BASE + 4 × cause]{.en}
+- [**MODE = 0** (directe): tot salta a BASE]{.ca}[**MODE = 0**  (directo): todo salta a BASE]{.es}[**MODE = 0** (direct): everything jumps to BASE]{.en}
+- [**MODE = 1** (vectoritzat): les interrupcions salten a BASE + 4 × causa]{.ca}[**MODE = 1** (vectorizado): las interrupciones saltan a BASE + 4 × causa]{.es}[**MODE = 1** (vectored): interrupts jump to BASE + 4 × cause]{.en}
 ::::
 
 :::::
@@ -398,14 +398,14 @@ addEventListener("hashchange", show); show();
 
 ### [Crides al sistema (`ecall`)]{.ca}[Llamadas al sistema (`ecall`)]{.es}[System calls (`ecall`)]{.en}
 
-| `a7` | [Servei]{.ca}[Servicio]{.es}[Service]{.en} | [Argument]{.ca}[Argumento]{.es}[Argument]{.en} | [Retorn]{.ca}[Retorno]{.es}[Return]{.en} |
+| `a7` | [Servei]{.ca}[Servicio]{.es}[Service]{.en} | [Argument]{.ca .en}[Argumento]{.es} | [Retorn]{.ca}[Retorno]{.es}[Return]{.en} |
 |:---|:---|:------|:---|
-| `1` | print_int | [`a0` = enter]{.ca}[`a0` = entero]{.es}[`a0` = integer]{.en} | — |
-| `4` | print_string | [`a0` = adreça de la cadena]{.ca}[`a0` = dirección de la cadena]{.es}[`a0` = string address]{.en} | — |
-| `5` | read_int | — | [`a0` = enter]{.ca}[`a0` = entero]{.es}[`a0` = integer]{.en} |
-| `93` | exit2 | [`a0` = codi de sortida]{.ca}[`a0` = código de salida]{.es}[`a0` = exit code]{.en} | — |
+| `1` | print_int | `a0` = [enter]{.ca}[entero]{.es}[integer]{.en} | — |
+| `4` | print_string | `a0` = [adreça de la cadena]{.ca}[dirección de la cadena]{.es}[string address]{.en} | — |
+| `5` | read_int | — | `a0` = [enter]{.ca}[entero]{.es}[integer]{.en} |
+| `93` | exit2 | `a0` = [codi de sortida]{.ca}[código de salida]{.es}[exit code]{.en} | — |
 
-### [Directives]{.ca}[Directivas]{.es}[Directives]{.en}
+### [Directives]{.ca .en}[Directivas]{.es}
 
 | [Directiva]{.ca .es}[Directive]{.en} | [Descripció]{.ca}[Descripción]{.es}[Description]{.en} |
 |:---|:------|
@@ -423,7 +423,7 @@ addEventListener("hashchange", show); show();
 
 | [Adreça]{.ca}[Dirección]{.es}[Address]{.en} | [Contingut]{.ca}[Contenido]{.es}[Contents]{.en} |
 |:---|:------|
-| `0x00400000` | [`.text`: codi]{.ca}[`.text`: código]{.es}[`.text`: code]{.en} |
+| `0x00400000` | `.text`: [codi]{.ca}[código]{.es}[code]{.en} |
 | `0x10010000` | [`.data`: variables globals (32 i 64 bits)]{.ca}[`.data`: variables globales (32 y 64 bits)]{.es}[`.data`: global variables (32 and 64 bits)]{.en} |
 | `0x7fffeffc` | [Valor inicial de `sp`; la pila creix cap a adreces baixes]{.ca}[Valor inicial de `sp`; la pila crece hacia direcciones bajas]{.es}[Initial value of `sp`; the stack grows towards lower addresses]{.en} |
 
@@ -432,7 +432,7 @@ addEventListener("hashchange", show); show();
 - [No avalua expressions: `.space 400`, no `.space 100*4`]{.ca}[No evalúa expresiones: `.space 400`, no `.space 100*4`]{.es}[It does not evaluate expressions: `.space 400`, not `.space 100*4`]{.en}
 - [`.eqv` no admet expressions ni valors negatius]{.ca}[`.eqv` no admite expresiones ni valores negativos]{.es}[`.eqv` accepts neither expressions nor negative values]{.en}
 - [`la rd, label+4` no existeix: cal usar `la` i després `addi`]{.ca}[`la rd, label+4` no existe: hay que usar `la` y después `addi`]{.es}[`la rd, label+4` does not exist: use `la`, then `addi`]{.en}
-- [`.dword` només alinea a 4 bytes: cal posar `.align 3` davant]{.ca}[`.dword` solo alinea a 4 bytes: hay que poner `.align 3` delante]{.es}[`.dword` only aligns to 4 bytes: put `.align 3` before it]{.en}
+- [`.dword` només alinea a 4 bytes: cal posar `.align 3` davant]{.ca}[`.dword` sólo alinea a 4 bytes: hay que poner `.align 3` delante]{.es}[`.dword` only aligns to 4 bytes: put `.align 3` before it]{.en}
 - [`csrw` té els operands invertits: `csrw rs, csr`]{.ca}[`csrw` tiene los operandos invertidos: `csrw rs, csr`]{.es}[`csrw` takes its operands in reverse order: `csrw rs, csr`]{.en}
 - [No té els CSR de mode M (`mepc`, `mcause`…)]{.ca}[No tiene los CSR de modo M (`mepc`, `mcause`…)]{.es}[It has no M-mode CSRs (`mepc`, `mcause`…)]{.en}
 ::::

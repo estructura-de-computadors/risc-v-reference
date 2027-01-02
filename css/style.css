@@ -41,8 +41,7 @@ header h1, header p, .top p { margin: 0; }
 .box { border: 1px solid var(--c); margin: 0 0 .7em; }
 .box h2 { margin: 0; padding: .25em .6em; font-size: 1.15em; color: #fff; background: var(--c); }
 .box h3 { margin: 0; padding: .25em .7em; font-size: 1em; color: var(--c); background: var(--bg); }
-.box p { margin: .3em .7em .4em; font-size: .93em; }
-.box p code, .box li code { font-weight: bold; }
+.box li code { font-weight: bold; }
 .box ul { margin: .3em .7em .4em; padding-left: 1em; }
 
 table { width: 100%; border-collapse: collapse; }
@@ -56,35 +55,41 @@ td:first-child code { font-weight: bold; }
 .registers td:first-child code, .fregs td:first-child code { font-weight: normal; }
 .registers td:nth-child(2) code, .fregs td:nth-child(2) code { font-weight: bold; }
 
-/* .ops: instruction tables share column widths, so only the first one in a box has a header */
-.ops table { table-layout: fixed; }
-.ops tr > :nth-child(1) { width: 31%; }
-.ops tr > :nth-child(2) { width: 34.7%; }
-.ops tr > :nth-child(3) { width: 28%; }
-.ops tr > :nth-child(4) { width: 6.3%; padding-left: 0; padding-right: 0; }
+/* Column widths, the same in every language. The last column takes the rest.
+   If a text does not fit, change the numbers here and look at the three PDFs */
+table { table-layout: fixed; }
+th:nth-child(1), td:nth-child(1) { width: var(--col1); }
+th:nth-child(2), td:nth-child(2) { width: var(--col2); }
+th:nth-child(3), td:nth-child(3) { width: var(--col3); }
+th:nth-child(4), td:nth-child(4) { width: var(--col4); }
+.registers { --col1: 16.5%; --col2: 13.3%; --col3: 58%; }
+.notation  { --col1: 27%; }
+.base      { --col1: 31%;   --col2: 34.7%; --col3: 28%; }
+.encoding  { --col1: 32%;   --col2: 17%;   --col3: 17%; --col4: 17%; }
+.jumps     { --col1: 26.5%; --col2: 39.2%; --col3: 28%; }
+.mul       { --col1: 25.5%; --col2: 43%;   --col3: 25.2%; }
+.pseudo    { --col1: 28.5%; --col2: 30%; }
+.ieee      { --col1: 18%;   --col2: 18%;   --col3: 18%; }
+.fregs     { --col1: 20%;   --col2: 20%;   --col3: 40%; }
+.float     { --col1: 33.5%; --col2: 37%;   --col3: 23%; }
+.traps     { --col1: 32%; }
+.causes    { --col1: 12.5%; --col2: 12%; }
+.rars table:nth-of-type(1) { --col1: 7%; --col2: 21.5%; --col3: 48%; } /* system calls */
+.rars table:nth-of-type(2) { --col1: 43%; }                              /* directives */
+.rars table:nth-of-type(3) { --col1: 22%; }                              /* memory map */
+
+/* .ops: tables of instructions */
+.ops tr > :nth-child(4) { padding-left: 0; padding-right: 0; }
 /* The heading is wider than its column: it extends to the left, over the free space of the previous heading */
 .ops th:nth-child(4) { direction: rtl; text-align: right; padding-right: .35em; white-space: nowrap; }
-.jumps tr > :nth-child(1) { width: 26.5%; }
-.jumps tr > :nth-child(2) { width: 46.3%; }
-.jumps tr > :nth-child(3) { width: 20.9%; }
-.mul tr > :nth-child(1) { width: 25.5%; }
-.mul tr > :nth-child(2) { width: 43%; }
-.mul tr > :nth-child(3) { width: 25.2%; }
-.float tr > :nth-child(1) { width: 33.5%; }
-.float tr > :nth-child(2) { width: 37%; }
-.float tr > :nth-child(3) { width: 23%; }
-
-/* .pseudo: the last table has fixed column widths */
-.pseudo table:last-of-type { table-layout: fixed; }
-.pseudo table:last-of-type th:nth-child(1) { width: 28.5%; }
-.pseudo table:last-of-type th:nth-child(2) { width: 30%; }
 
 /* Bit fields */
-table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
+table.bits { width: 97%; margin: .3em 0; }
 .formats table.bits { table-layout: auto; }
-.bits td, .bits th { padding: .2em 0; text-align: center; font-size: .85em; white-space: nowrap; }
-.bits th { border: 0; font-size: 1em; }
-.bits tr:first-child td { border: 0; padding: 0; color: #495057; }
+.bits td, .bits th { width: auto; padding: .2em 0; border: 0; text-align: center; vertical-align: middle; white-space: nowrap; color: #495057; }
+.bits td { font-size: .85em; }
+.bits th { font-size: 1em; }
+.bits tr:first-child td:not([class]) { padding: 0; }
 .bits td[class] { border: 1px solid; }
 .bits .a { color: #664d03; background: #fff3cd; }
 .bits .b { color: #084298; background: #cfe2ff; }
@@ -92,10 +97,9 @@ table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
 .bits .r { color: #842029; background: #f8d7da; }
 /* .stack: one row for each position, with its address on the left */
 table.stack { table-layout: auto; margin: .2em auto; max-width: 32em; }
-.stack th { width: 24%; text-align: right; padding-right: .5em; }
-.stack tr td[class] { border: 1px solid; padding: .1em .4em; }
-.stack tr:first-child td.b { color: #084298; }
-.stack td:last-child { width: 14%; border: 0; color: #495057; }
+.stack th { width: 24%; font-weight: normal; text-align: right; padding-right: .5em; }
+.stack td[class] { padding: .2em .4em; }
+.stack td:last-child { width: 14%; }
 
 /* Web: a single narrow column */
 @media screen {
@@ -105,6 +109,8 @@ table.stack { table-layout: auto; margin: .2em auto; max-width: 32em; }
   header p { margin: .2rem 0 0; font-size: 1.15em; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 1em 0; }
   .rights { color: #56626e; }
+  br.pdf { display: none; } /* line breaks only for the PDF */
+  .jumps { --col1: 23.5%; --col2: 42.2%; }
   .nav a { margin-right: .8em; color: #1f5fa8; }
   [lang=ca] [href="#ca"], [lang=es] [href="#es"], [lang=en] [href="#en"] { font-weight: bold; text-decoration: none; }
 }
@@ -112,10 +118,11 @@ table.stack { table-layout: auto; margin: .2em auto; max-width: 32em; }
 /* In mobile phones each instruction becomes a small block, so nothing scrolls sideways */
 @media screen and (max-width: 40rem) {
   body { padding: .5rem; }
-  .ops thead, .pseudo thead { display: none; }
-  .ops table, .ops tbody, .pseudo table, .pseudo tbody { display: block; }
-  .ops tr, .pseudo tr { display: grid; grid-template-columns: 1fr auto; padding: .25em .7em; border-bottom: 1px solid #dee2e6; }
-  .box.ops td, .box.pseudo td { width: auto; padding: .1em 0; border: 0; grid-column: 1 / -1; }
+  table:not(.bits) { table-layout: auto; } /* too narrow for fixed columns: they adapt to the text */
+  .ops thead { display: none; }
+  .ops table, .ops tbody { display: block; }
+  .ops tr { display: grid; grid-template-columns: 1fr auto; padding: .25em .7em; border-bottom: 1px solid #dee2e6; }
+  .box.ops td { width: auto; padding: .1em 0; border: 0; grid-column: 1 / -1; }
   .box.ops td:nth-child(1) { grid-area: 1 / 1; }
   .box.ops td:nth-child(4) { grid-area: 1 / 2; }
   .bits td { font-size: .62em; }
