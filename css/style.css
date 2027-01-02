@@ -2,9 +2,10 @@
    SPDX-License-Identifier: CC-BY-NC-SA-4.0 */
 
 /* One colour for each table, in page order. Related tables share a hue, darker in the first one:
-   registers/fregs, base/pseudo, formats/encoding, ieee/float, traps/causes */
+   registers/block/fregs, base/pseudo, formats/encoding, ieee/float, traps/causes */
 .registers { --c: #17457f; --bg: #dfe5ed; }
 .notation  { --c: #56626e; --bg: #e7e9eb; }
+.block     { --c: #1f5693; --bg: #e0e8f1; }
 .base      { --c: #115024; --bg: #dee6e0; }
 .formats   { --c: #502a7c; --bg: #e6e1ed; }
 .encoding  { --c: #8a48ad; --bg: #efe5f4; }
@@ -63,9 +64,9 @@ td:first-child code { font-weight: bold; }
 .ops tr > :nth-child(4) { width: 6.3%; padding-left: 0; padding-right: 0; }
 /* The heading is wider than its column: it extends to the left, over the free space of the previous heading */
 .ops th:nth-child(4) { direction: rtl; text-align: right; padding-right: .35em; white-space: nowrap; }
-.jumps tr > :nth-child(1) { width: 25.7%; }
-.jumps tr > :nth-child(2) { width: 48.3%; }
-.jumps tr > :nth-child(3) { width: 19.7%; }
+.jumps tr > :nth-child(1) { width: 26.5%; }
+.jumps tr > :nth-child(2) { width: 46.3%; }
+.jumps tr > :nth-child(3) { width: 20.9%; }
 .mul tr > :nth-child(1) { width: 25.5%; }
 .mul tr > :nth-child(2) { width: 43%; }
 .mul tr > :nth-child(3) { width: 25.2%; }
@@ -89,6 +90,12 @@ table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
 .bits .b { color: #084298; background: #cfe2ff; }
 .bits .g { color: #0a3622; background: #d1e7dd; }
 .bits .r { color: #842029; background: #f8d7da; }
+/* .stack: one row for each position, with its address on the left */
+table.stack { table-layout: auto; margin: .2em auto; max-width: 32em; }
+.stack th { width: 24%; text-align: right; padding-right: .5em; }
+.stack tr td[class] { border: 1px solid; padding: .1em .4em; }
+.stack tr:first-child td.b { color: #084298; }
+.stack td:last-child { width: 14%; border: 0; color: #495057; }
 
 /* Web: a single narrow column */
 @media screen {
@@ -133,6 +140,6 @@ table.bits { table-layout: fixed; width: 97%; margin: .3em 0; }
   header { position: running(header); }
   header h1 { font-size: 9pt; }
   header p { font-size: 7pt; }
-  .side { display: grid; grid-template-columns: .67fr 1fr 1.14fr; gap: 0 1.5mm; }
+  .side { display: grid; grid-template-columns: .72fr 1.01fr 1.1fr; gap: 0 1.5mm; }
   .side + .side { break-before: page; grid-template-columns: 1.33fr 1.46fr 1fr; }
 }

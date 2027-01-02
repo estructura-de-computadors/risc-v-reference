@@ -71,6 +71,23 @@ addEventListener("hashchange", show); show();
 | `shamt` | [Nombre de bits a desplaçar (*shift amount*): 0 a 31]{.ca}[Número de bits a desplazar (*shift amount*): 0 a 31]{.es}[Number of bits to shift (shift amount): 0 to 31]{.en} |
 ::::
 
+:::: {.box .block}
+
+## [Bloc d'activació]{.ca}[Bloque de activación]{.es}[Activation block (stack frame)]{.en}
+
+```{=html}
+<table class="bits stack">
+<tr><th>sp →</th><td class="b"><span class="ca">Var. locals (vectors, matrius, <i>structs</i>)</span><span class="es">Var. locales (vectores, matrices, <i>structs</i>)</span><span class="en">Local vars. (vectors, matrices, structs)</span></td><td><span class="ca">@ baixes</span><span class="es">@ bajas</span><span class="en">low @</span></td></tr>
+<tr><th></th><td class="g"><span class="ca">Registres segurs</span><span class="es">Registros seguros</span><span class="en">Saved registers</span> (<code>s0</code>, <code>s1</code>…)</td><td></td></tr>
+<tr><th>size−4(sp)</th><td class="a"><code>ra</code></td><td><span class="ca">@ altes</span><span class="es">@ altas</span><span class="en">high @</span></td></tr>
+</table>
+```
+
+- [Variables locals en ordre de declaració i alineades; escalars només si s'usa `&` o falten registres]{.ca}[Variables locales en orden de declaración y alineadas; escalares sólo si se usa `&` o faltan registros]{.es}[Local variables in declaration order and aligned; scalars only if `&` is used or registers run out]{.en}
+- [`ra`: es guarda només si la subrutina en crida una altra]{.ca}[`ra`: se guarda solo si la subrutina llama a otra]{.es}[`ra`: saved only if the subroutine calls another one]{.en}
+- [`size`: múltiple de 4; `addi sp, sp, -size` a l'inici i `addi sp, sp, size` al final]{.ca}[`size`: múltiplo de 4; `addi sp, sp, -size` al inicio y `addi sp, sp, size` al final]{.es}[`size`: multiple of 4; `addi sp, sp, -size` at the start and `addi sp, sp, size` at the end]{.en}
+::::
+
 :::::
 ::::: col
 
@@ -180,9 +197,9 @@ addEventListener("hashchange", show); show();
 
 | [Instrucció]{.ca}[Instrucción]{.es}[Instruction]{.en} | [Operació]{.ca}[Operación]{.es}[Operation]{.en} | [Nom]{.ca}[Nombre]{.es}[Name]{.en} | [Format]{.ca .en}[Formato]{.es} |
 |:---|:-----|:---|:-:|
-| `beq  rs1, rs2, label` | rs1 == rs2 ? PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
-| `bne  rs1, rs2, label` | rs1 != rs2 ? PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
-| `blt  rs1, rs2, label` | rs1 < rs2 ? PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
+| `beq  rs1, rs2, label` | rs1 == rs2 ?<br class="pdf">PC ← PC + SignExt(offset13)     | *branch equal*                     | B     |
+| `bne  rs1, rs2, label` | rs1 != rs2 ?<br class="pdf">PC ← PC + SignExt(offset13)     | *branch not equal*                 | B     |
+| `blt  rs1, rs2, label` | rs1 < rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℤ)  | *branch less than*                 | B     |
 | `bge  rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℤ) | *branch greater or equal*          | B     |
 | `bltu rs1, rs2, label` | rs1 < rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ)  | *branch less than unsig.*          | B     |
 | `bgeu rs1, rs2, label` | rs1 >= rs2 ?<br class="pdf">PC ← PC + SignExt(offset13) (ℕ) | *branch greater or equal unsig.*   | B     |
